@@ -17,7 +17,7 @@ export default function Navbar() {
     document.documentElement.dataset.theme = theme;
     window.localStorage.setItem('portfolio-theme', theme);
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = theme === 'dark' ? '#000000' : '#FFFFFF';
+    if (themeColor) themeColor.content = theme === 'dark' ? '#0c0e13' : '#FFFFFF';
   }, [theme]);
 
   useEffect(() => {

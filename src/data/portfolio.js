@@ -360,7 +360,7 @@ export const productsData = [
     ],
     tech: ["React.js", "JavaScript", "TailwindCSS", "State Management", "Data Analytics"],
     liveLink: "",
-    githubLink: "https://github.com/Mathidevdevil/Spendwish"
+    githubLink: "https://github.com/Mathidevdevil/Expancetraker.git"
   }
 ];
 
@@ -472,8 +472,25 @@ export const socialLinks = [
 ];
 
 export const portfolioContent = {
-  heroLabel: "SOFTWARE & VLSI VERIFICATION ENGINEER",
+  heroBadge: "Open to work · VLSI & Software",
+  heroLabel: "Software & VLSI Verification Engineer",
   heroTagline: "Engineering the future, from silicon to software.",
+  heroMarqueeSkills: [
+    "Verilog",
+    "SystemVerilog",
+    "UVM",
+    "180nm CMOS",
+    "Yosys",
+    "SPICE",
+    "Java",
+    "React",
+    "Spring Boot",
+    "Python",
+    "PyTorch",
+    "MySQL",
+    "Virtuoso",
+    "Linux"
+  ],
   navigationLinks: [
     { label: "Home", id: "home" },
     { label: "About", id: "about" },

@@ -1,0 +1,245 @@
+import React, { useEffect, useRef } from 'react';
+
+/**
+ * Generates deterministic right-angle PCB traces and light-pulse runners
+ * sized to the current hero viewport.
+ */
+function buildCircuitGraph(width, height) {
+  const cell = width < 768 ? 44 : 56;
+  const cols = Math.max(6, Math.ceil(width / cell));
+  const rows = Math.max(5, Math.ceil(height / cell));
+  const traceCount = width < 768 ? 16 : 26;
+  const traces = [];
+
+  // Deterministic pseudo-random generator so resize redraws stay cohesive
+  let seed = 1337;
+  const nextRand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+
+  for (let i = 0; i < traceCount; i += 1) {
+    const startCol = Math.floor(nextRand() * cols);
+    const startRow = Math.floor(nextRand() * rows);
+    const segments = 2 + Math.floor(nextRand() * 3);
+    const points = [{ x: startCol * cell, y: startRow * cell }];
+
+    let curCol = startCol;
+    let curRow = startRow;
+    let horizontal = i % 2 === 0;
+
+    for (let s = 0; s < segments; s += 1) {
+      const span = 1 + Math.floor(nextRand() * 4);
+      const dir = nextRand() > 0.45 ? 1 : -1;
+      if (horizontal) {
+        curCol = Math.max(0, Math.min(cols, curCol + dir * span));
+      } else {
+        curRow = Math.max(0, Math.min(rows, curRow + dir * span));
+      }
+      const nextPt = { x: curCol * cell, y: curRow * cell };
+      const prevPt = points[points.length - 1];
+      if (nextPt.x !== prevPt.x || nextPt.y !== prevPt.y) {
+        points.push(nextPt);
+      }
+      horizontal = !horizontal;
+    }
+
+    if (points.length < 2) continue;
+
+    // Precompute total trace length and cumulative segment offsets for pulse interpolation
+    let totalLength = 0;
+    const lengths = [];
+    for (let p = 1; p < points.length; p += 1) {
+      const dx = points[p].x - points[p - 1].x;
+      const dy = points[p].y - points[p - 1].y;
+      const len = Math.hypot(dx, dy);
+      totalLength += len;
+      lengths.push(len);
+    }
+
+    if (totalLength > 0) {
+      traces.push({
+        points,
+        lengths,
+        totalLength,
+        phase: nextRand(),
+        speed: 48 + nextRand() * 58,
+      });
+    }
+  }
+
+  return traces;
+}
+
+function getPointOnTrace(trace, distance) {
+  let remaining = distance;
+  for (let i = 0; i < trace.lengths.length; i += 1) {
+    const segLen = trace.lengths[i];
+    if (remaining <= segLen || i === trace.lengths.length - 1) {
+      const t = segLen > 0 ? remaining / segLen : 0;
+      const a = trace.points[i];
+      const b = trace.points[i + 1];
+      return {
+        x: a.x + (b.x - a.x) * t,
+        y: a.y + (b.y - a.y) * t,
+      };
+    }
+    remaining -= segLen;
+  }
+  return trace.points[0];
+}
+
+export default function HeroCircuitCanvas({ reducedMotion = false }) {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return undefined;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return undefined;
+
+    let width = 0;
+    let height = 0;
+    let traces = [];
+    let rafId = 0;
+    let lastFrameTime = 0;
+    let elapsed = 0;
+    let isVisible = true;
+    let isTabActive = !document.hidden;
+    const frameInterval = 1000 / 60;
+
+    const drawStaticTraces = () => {
+      ctx.clearRect(0, 0, width, height);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(120, 160, 255, 0.15)';
+
+      for (const trace of traces) {
+        ctx.beginPath();
+        trace.points.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.stroke();
+
+        // Small node dots at trace endpoints & junctions
+        ctx.fillStyle = 'rgba(120, 160, 255, 0.28)';
+        const start = trace.points[0];
+        const end = trace.points[trace.points.length - 1];
+        for (const node of [start, end]) {
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    };
+
+    const drawFrame = (timestamp) => {
+      if (!isVisible || !isTabActive || reducedMotion) {
+        rafId = 0;
+        return;
+      }
+
+      if (lastFrameTime && timestamp - lastFrameTime < frameInterval) {
+        rafId = window.requestAnimationFrame(drawFrame);
+        return;
+      }
+
+      const delta = lastFrameTime ? Math.min(0.05, (timestamp - lastFrameTime) / 1000) : 0.016;
+      lastFrameTime = timestamp;
+      elapsed += delta;
+
+      drawStaticTraces();
+
+      // Travelling light pulses along traces
+      for (const trace of traces) {
+        const dist = ((elapsed * trace.speed) + trace.phase * trace.totalLength) % trace.totalLength;
+        const head = getPointOnTrace(trace, dist);
+
+        const glow = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 9);
+        glow.addColorStop(0, 'rgba(148, 194, 255, 0.85)');
+        glow.addColorStop(0.35, 'rgba(80, 140, 255, 0.35)');
+        glow.addColorStop(1, 'rgba(80, 140, 255, 0)');
+
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(head.x, head.y, 9, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(225, 240, 255, 0.92)';
+        ctx.beginPath();
+        ctx.arc(head.x, head.y, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      rafId = window.requestAnimationFrame(drawFrame);
+    };
+
+    const startLoop = () => {
+      if (reducedMotion || !isVisible || !isTabActive || rafId) return;
+      lastFrameTime = 0;
+      rafId = window.requestAnimationFrame(drawFrame);
+    };
+
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const resizeCanvas = () => {
+      const bounds = canvas.getBoundingClientRect();
+      width = Math.max(1, bounds.width);
+      height = Math.max(1, bounds.height);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      traces = buildCircuitGraph(width, height);
+      drawStaticTraces();
+    };
+
+    resizeCanvas();
+    if (!reducedMotion) {
+      startLoop();
+    }
+
+    const resizeObserver = new ResizeObserver(() => {
+      resizeCanvas();
+    });
+    resizeObserver.observe(canvas);
+
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.05 },
+    );
+    visibilityObserver.observe(canvas);
+
+    const handleVisibilityChange = () => {
+      isTabActive = !document.hidden;
+      if (isTabActive) startLoop();
+      else stopLoop();
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      stopLoop();
+      resizeObserver.disconnect();
+      visibilityObserver.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
+  }, [reducedMotion]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="hero-circuit-canvas"
+      aria-hidden="true"
+    />
+  );
+}
