@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight, Github, X } from 'lucide-react';
-import { portfolioContent, projectCategories } from '../data/portfolio.js';
+import { flagshipProject, portfolioContent, projectCategories } from '../data/portfolio.js';
+import VlsiStudioShowcase from './VlsiStudioShowcase.jsx';
 
 function ProjectDetailList({ title, items }) {
   if (!items?.length) return null;
@@ -61,8 +62,11 @@ export default function Projects() {
     };
   }, [selectedProject]);
 
+  const showFlagship = activeFilter === 'All' || activeFilter === 'VLSI / EDA';
+
   const visibleCategories = projectCategories.filter(({ category }) => {
     if (activeFilter === 'All') return true;
+    if (activeFilter === 'VLSI / EDA') return false;
     if (activeFilter === 'Full Stack') return category.startsWith('Full Stack');
     if (activeFilter === 'ML') return category.startsWith('Machine Learning');
     return category.startsWith('IoT');
@@ -96,7 +100,16 @@ export default function Projects() {
           ))}
         </div>
 
-        <div className="project-groups">
+        {showFlagship && (
+          <VlsiStudioShowcase
+            project={flagshipProject}
+            onOpenDetails={setSelectedProject}
+            prefersReducedMotion={prefersReducedMotion}
+          />
+        )}
+
+        {visibleCategories.length > 0 && (
+          <div className="project-groups">
           {visibleCategories.map((category, categoryIndex) => (
             <motion.div
               className="project-group"
@@ -183,7 +196,8 @@ export default function Projects() {
               </div>
             </motion.div>
           ))}
-        </div>
+          </div>
+        )}
       </div>
 
       {selectedProject && (

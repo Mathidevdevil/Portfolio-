@@ -7,6 +7,129 @@ export const portfolioData = {
   name: "Mathiyarasu Arumugam"
 };
 
+export const flagshipProject = {
+  id: "vlsi-studio",
+  badge: "Flagship Engineering Project",
+  category: "180nm CMOS EDA Platform",
+  title: "VLSI Studio — Browser-Based 180nm CMOS EDA & RTL-to-GDSII Environment",
+  shortTitle: "VLSI Studio",
+  tagline: "Zero-setup web EDA platform synchronizing Verilog synthesis, custom CMOS layout, SPICE simulation, and 3D silicon stack visualization.",
+  role: "Full-Stack & EDA Tool Developer",
+  description: "Built a browser-based Electronic Design Automation (EDA) studio that runs an end-to-end 180nm educational CMOS design flow without local Linux toolchains. The platform bridges RTL digital design and physical silicon implementation by keeping Verilog synthesis, transistor-level schematics, custom physical layouts, SPICE transient waveforms, and 3D fabricated layer stacks synchronized in real time.",
+  tech: [
+    "Verilog HDL",
+    "Yosys",
+    "180nm CMOS",
+    "SPICE",
+    "GDSII / .MAG",
+    "React / TypeScript",
+    "WebAssembly",
+    "3D WebGL / Canvas"
+  ],
+  liveLink: "https://vlsi-studio-openlane-service.vercel.app/",
+  githubLink: "https://github.com/Mathidevdevil",
+  flowStages: [
+    {
+      id: "rtl-to-gds",
+      step: "01",
+      label: "RTL-to-GDS",
+      heading: "Automated RTL-to-GDSII Pipeline",
+      metric: "0 DRC Violations · HPWL Tracked",
+      summary: "Browser-compiled Yosys synthesis maps Verilog RTL into 180nm standard cells (INV, NAND2, NOR2, DFF) with automated placement, routing, and .GDS signoff."
+    },
+    {
+      id: "custom-layout",
+      step: "02",
+      label: "Custom Layout",
+      heading: "Multi-Layer 180nm Physical Mask Editor",
+      metric: "0.000µm Snap · Metal 1–5",
+      summary: "2D mask layout supporting N-Well, P-Well, N+/P+ Diffusion, Polysilicon, Contacts, Vias, and Metal 1–5 with hierarchy depth control and .MAG/.GDS export."
+    },
+    {
+      id: "schematic",
+      step: "03",
+      label: "Schematic",
+      heading: "Transistor-Level Schematic & LVS/ERC",
+      metric: "LVS Matched · ERC Verified",
+      summary: "Interactive CMOS schematic capture with automated SPICE netlist extraction, Electrical Rule Checking (ERC), and Layout Versus Schematic (LVS) verification."
+    },
+    {
+      id: "spice",
+      step: "04",
+      label: "SPICE Simulation",
+      heading: "Operating Point (.op) & Transient (.tran) Solver",
+      metric: "Δx / Δy Cursors · Short-Channel Model",
+      summary: "Runs operating point and transient SPICE analyses with interactive cursor delta measurements and short-channel velocity saturation modeling."
+    },
+    {
+      id: "3d-stack",
+      step: "05",
+      label: "3D Physics Stack",
+      heading: "3D Silicon Cross-Section Visualizer",
+      metric: "Slice-Cut · Z-Height Scaling",
+      summary: "Interactive 3D silicon layer stack cross-section translating 2D mask layers into fabricated semiconductor profiles."
+    }
+  ],
+  modules: [
+    {
+      id: "rtl-gds-module",
+      title: "Automated RTL-to-GDSII Pipeline",
+      points: [
+        "Integrates browser-compiled Yosys synthesis to map Verilog RTL (such as a 2-bit combinational ALU) into 180nm standard cells (INV, NAND2, NOR2, DFF).",
+        "Executes automated standard-cell placement, net routing (tracking Half-Perimeter Wirelength / HPWL), and real-time Design Rule Checking (DRC) with zero-violation .GDS export."
+      ]
+    },
+    {
+      id: "layout-module",
+      title: "Custom Physical Layout Editor",
+      points: [
+        "Multi-layer 2D mask editor supporting N-Well, P-Well, N+/P+ Diffusion, Polysilicon, Contacts, Vias, and Metal 1–5 layers with sub-micron grid snapping (0.000µm precision), hierarchy depth control, and .MAG/.GDS export."
+      ]
+    },
+    {
+      id: "schematic-module",
+      title: "Transistor-Level Schematic & Verification",
+      points: [
+        "Interactive CMOS schematic capture tool with automated SPICE netlist generation, Electrical Rule Checking (ERC), and Layout Versus Schematic (LVS) verification."
+      ]
+    },
+    {
+      id: "spice-3d-module",
+      title: "Integrated SPICE Simulator & 3D Physics Stack",
+      points: [
+        "Runs operating point (.op) and transient (.tran) simulations with interactive cursor delta measurements (Δx, Δy) and short-channel velocity saturation modeling.",
+        "Renders an interactive 3D silicon cross-section stack (with slice-cut and height scaling) to visualize how 2D mask layers translate into physical semiconductor structures."
+      ]
+    }
+  ],
+  details: {
+    objectives: [
+      "Eliminate local Linux EDA setup barriers by delivering a full 180nm educational CMOS flow natively inside the browser",
+      "Synchronize Verilog RTL synthesis, transistor schematics, physical mask layouts, SPICE waveforms, and 3D fabricated stacks in real time",
+      "Provide deterministic DRC, ERC, LVS verification and standard .GDS / .MAG file exports"
+    ],
+    features: [
+      "Automated RTL-to-GDSII Pipeline with Yosys synthesis for standard cells (INV, NAND2, NOR2, DFF), placement, HPWL routing, and zero-violation .GDS export",
+      "Multi-layer Custom Physical Layout Editor (N-Well, P-Well, N+/P+ Diffusion, Poly, Contacts, Vias, Metal 1–5) with 0.000µm grid snapping and hierarchy control",
+      "Transistor-Level CMOS Schematic Capture with automated SPICE netlist generation, ERC, and LVS verification",
+      "Integrated SPICE Simulator (.op and .tran) featuring Δx/Δy cursor measurements and short-channel velocity saturation modeling",
+      "Interactive 3D Silicon Physics Stack with slice-cut planes and layer height scaling"
+    ],
+    technologies: [
+      { label: "HDL & Synthesis", items: ["Verilog HDL", "Yosys", "WebAssembly"] },
+      { label: "Physical & Analog EDA", items: ["180nm CMOS", "SPICE", "GDSII / .MAG", "DRC / ERC / LVS"] },
+      { label: "Frontend & Visualization", items: ["React", "TypeScript", "3D WebGL / Canvas"] }
+    ],
+    implementationHighlights: [
+      "Compiled Yosys logic synthesis to WebAssembly to execute RTL-to-gate netlist mapping directly on the client",
+      "Implemented placement and routing with Half-Perimeter Wirelength (HPWL) tracking and real-time geometric DRC checks",
+      "Synchronized cross-domain design state across schematic capture, 2D mask editing, SPICE simulation, and 3D cross-section rendering",
+      "Built .MAG and binary .GDS export pipelines compatible with open-source silicon workflows"
+    ],
+    outcome: "Delivered a unified browser-based 180nm CMOS EDA workspace bridging digital RTL design and physical semiconductor implementation without local toolchain dependencies."
+  }
+};
+
 export const projectCategories = [
   {
     category: "Full Stack Projects",
@@ -362,7 +485,7 @@ export const portfolioContent = {
     { label: "Certifications", id: "certifications" },
     { label: "Contact", id: "contact" }
   ],
-  projectFilters: ["All", "Full Stack", "ML", "IoT"],
+  projectFilters: ["All", "VLSI / EDA", "Full Stack", "ML", "IoT"],
   productsFilters: [],
   productActions: {
     liveDemo: "Live Product",

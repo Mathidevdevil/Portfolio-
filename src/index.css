@@ -392,6 +392,7 @@
 
 /* Universal Glass Specular Diagonal Sheen (Reflection Overlay) */
 .project-card::after,
+.vlsi-flagship-card::after,
 .product-card::after,
 .experience-card::after,
 .certificate-card::after,
@@ -414,6 +415,7 @@
 }
 
 :root[data-theme="light"] .project-card::after,
+:root[data-theme="light"] .vlsi-flagship-card::after,
 :root[data-theme="light"] .product-card::after,
 :root[data-theme="light"] .experience-card::after,
 :root[data-theme="light"] .certificate-card::after,
@@ -429,6 +431,7 @@
 }
 
 .project-card:hover::after,
+.vlsi-flagship-card:hover::after,
 .product-card:hover::after,
 .experience-card:hover::after,
 .certificate-card:hover::after,
@@ -444,6 +447,7 @@
 }
 
 :root[data-theme="light"] .project-card:hover::after,
+:root[data-theme="light"] .vlsi-flagship-card:hover::after,
 :root[data-theme="light"] .product-card:hover::after,
 :root[data-theme="light"] .experience-card:hover::after,
 :root[data-theme="light"] .certificate-card:hover::after,
@@ -460,6 +464,7 @@
 
 /* Universal Ambient Radiant Halo Underglow behind cards */
 .project-card::before,
+.vlsi-flagship-card::before,
 .product-card::before,
 .experience-card::before,
 .certificate-card::before,
@@ -479,6 +484,7 @@
 }
 
 .project-card:hover::before,
+.vlsi-flagship-card:hover::before,
 .product-card:hover::before,
 .experience-card:hover::before,
 .certificate-card:hover::before,
@@ -1688,6 +1694,286 @@
 .project-groups {
   display: grid;
   gap: 54px;
+}
+
+/* ==========================================================================
+   VLSI Studio Flagship Engineering Project Showcase
+   ========================================================================== */
+
+.vlsi-flagship-card {
+  position: relative;
+  isolation: isolate;
+  margin-bottom: 54px;
+  padding: clamp(24px, 3.6vw, 40px);
+  border: 1px solid var(--apple-glass-border);
+  border-radius: var(--portfolio-radius-lg);
+  background: var(--apple-glass-bg);
+  backdrop-filter: var(--apple-glass-blur);
+  -webkit-backdrop-filter: var(--apple-glass-blur);
+  box-shadow: var(--apple-glass-shadow), var(--apple-glass-highlight);
+  transition: transform 220ms ease, background 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.vlsi-flagship-card:hover {
+  border-color: var(--apple-glass-border);
+  box-shadow: var(--apple-glass-shadow-hover), var(--apple-glass-highlight);
+}
+
+.vlsi-flagship-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.vlsi-badge-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.vlsi-role-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--apple-glass-border-subtle);
+  background: var(--apple-glass-bg-subtle);
+  box-shadow: var(--apple-glass-highlight);
+  color: var(--portfolio-accent);
+  font: 500 11px/1.3 var(--portfolio-mono);
+}
+
+.vlsi-flagship-header {
+  margin-top: 20px;
+}
+
+.vlsi-flagship-title {
+  margin: 0;
+  color: var(--portfolio-text);
+  font-size: clamp(24px, 3.2vw, 34px);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+
+.vlsi-flagship-tagline {
+  margin: 10px 0 0;
+  max-width: 78ch;
+  color: var(--portfolio-accent);
+  font-size: clamp(14px, 1.5vw, 16px);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.vlsi-flagship-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.vlsi-flagship-overview {
+  margin: 22px 0 0;
+  max-width: 82ch;
+  color: var(--portfolio-muted);
+  font-size: 14.5px;
+  line-height: 1.78;
+}
+
+.vlsi-flagship-tags {
+  margin-top: 18px;
+}
+
+.vlsi-flow-gallery {
+  margin-top: 28px;
+  display: grid;
+  gap: 14px;
+}
+
+.vlsi-flow-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vlsi-flow-tab {
+  min-height: 38px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--apple-glass-border-subtle);
+  border-radius: 999px;
+  background: var(--apple-glass-bg-subtle);
+  box-shadow: var(--apple-glass-highlight);
+  color: var(--portfolio-muted);
+  font: 500 12px/1 var(--portfolio-font);
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.vlsi-flow-tab:hover {
+  border-color: var(--apple-glass-border);
+  background: var(--apple-glass-bg-hover);
+  color: var(--portfolio-text);
+  transform: translateY(-1px);
+}
+
+.vlsi-flow-tab.is-active {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0) 100%), var(--portfolio-accent-strong);
+  box-shadow: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.7), 0 6px 18px rgba(0, 113, 227, 0.35);
+  color: #FFFFFF;
+}
+
+.vlsi-flow-tab:focus-visible {
+  outline: 2px solid var(--portfolio-focus-ring);
+  outline-offset: 2px;
+}
+
+.vlsi-flow-step {
+  font: 600 10px/1 var(--portfolio-mono);
+  opacity: 0.78;
+}
+
+.vlsi-viewport {
+  padding: clamp(16px, 2.5vw, 24px);
+  border: 1px solid var(--apple-glass-border-subtle);
+  border-radius: var(--portfolio-radius-md);
+  background: color-mix(in srgb, var(--portfolio-surface-deep) 88%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.vlsi-viewport-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.vlsi-viewport-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--portfolio-text);
+  font: 600 13px/1.3 var(--portfolio-font);
+}
+
+.vlsi-viewport-meta svg {
+  color: var(--portfolio-accent);
+}
+
+.vlsi-viewport-metric {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--apple-glass-border-subtle);
+  background: var(--apple-glass-bg-subtle);
+  color: var(--portfolio-accent);
+  font: 500 11px/1.2 var(--portfolio-mono);
+}
+
+.vlsi-viewport-canvas {
+  border-radius: 12px;
+  border: 1px solid var(--apple-glass-border-subtle);
+  background: color-mix(in srgb, var(--portfolio-bg) 82%, transparent);
+  padding: 10px;
+  color: var(--portfolio-text);
+}
+
+.vlsi-stage-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 270px;
+}
+
+.vlsi-viewport-summary {
+  margin: 14px 0 0;
+  color: var(--portfolio-muted);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.vlsi-modules-section {
+  margin-top: 30px;
+  padding-top: 26px;
+  border-top: 1px solid var(--apple-glass-border-subtle);
+}
+
+.vlsi-modules-heading {
+  margin: 0 0 16px;
+  color: var(--portfolio-dim);
+  font: 600 11px/1.3 var(--portfolio-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.vlsi-modules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.vlsi-module-card {
+  padding: 18px 20px;
+  border-radius: var(--portfolio-radius-md);
+  border: 1px solid var(--apple-glass-border-subtle);
+  background: var(--apple-glass-bg-subtle);
+  box-shadow: var(--apple-glass-highlight);
+}
+
+.vlsi-module-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.vlsi-module-icon {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--apple-glass-bg);
+  border: 1px solid var(--apple-glass-border-subtle);
+  color: var(--portfolio-accent);
+}
+
+.vlsi-module-head h5 {
+  margin: 0;
+  color: var(--portfolio-text);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.vlsi-module-points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 9px;
+}
+
+.vlsi-module-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--portfolio-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.vlsi-point-icon {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  color: var(--portfolio-accent);
 }
 
 .project-category-title {
@@ -3285,6 +3571,10 @@ a.contact-social-link:hover {
   }
 
   .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vlsi-modules-grid {
     grid-template-columns: 1fr;
   }
 
