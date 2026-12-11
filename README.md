@@ -13,7 +13,7 @@ Vite prints the local URL after the development server starts.
 
 ## Production build
 
-```bash
+```bash```
 npm run build
 npm run preview
 ```
