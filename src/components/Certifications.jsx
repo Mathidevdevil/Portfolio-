@@ -26,7 +26,7 @@ export default function Certifications() {
         </motion.h2>
       </div>
       <div
-        className="overflow-x-clip border-y border-[#1E1E22]"
+        className="overflow-x-clip border-y border-[#E5E5E7] dark:border-[#1E1E22]"
         style={{ margin: '0 calc(var(--portfolio-gutter) * -1) 48px' }}
       >
         <CertificationsDeckSection id="certifications-deck" withTopDivider={false} />

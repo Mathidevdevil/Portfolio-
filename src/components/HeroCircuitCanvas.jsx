@@ -113,7 +113,7 @@ export default function HeroCircuitCanvas({ reducedMotion = false }) {
       const isDark = document.documentElement.dataset.theme === 'dark';
       ctx.clearRect(0, 0, width, height);
       ctx.lineWidth = 1;
-      ctx.strokeStyle = isDark ? 'rgba(129, 140, 248, 0.16)' : 'rgba(79, 70, 229, 0.14)';
+      ctx.strokeStyle = isDark ? 'rgba(245, 158, 11, 0.16)' : 'rgba(180, 83, 9, 0.14)';
 
       for (const trace of traces) {
         ctx.beginPath();
@@ -124,7 +124,7 @@ export default function HeroCircuitCanvas({ reducedMotion = false }) {
         ctx.stroke();
 
         // Small node dots at trace endpoints & junctions
-        ctx.fillStyle = isDark ? 'rgba(129, 140, 248, 0.28)' : 'rgba(79, 70, 229, 0.24)';
+        ctx.fillStyle = isDark ? 'rgba(245, 158, 11, 0.30)' : 'rgba(180, 83, 9, 0.24)';
         const start = trace.points[0];
         const end = trace.points[trace.points.length - 1];
         for (const node of [start, end]) {
@@ -159,16 +159,16 @@ export default function HeroCircuitCanvas({ reducedMotion = false }) {
         const head = getPointOnTrace(trace, dist);
 
         const glow = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 9);
-        glow.addColorStop(0, isDark ? 'rgba(165, 180, 252, 0.85)' : 'rgba(79, 70, 229, 0.55)');
-        glow.addColorStop(0.35, isDark ? 'rgba(129, 140, 248, 0.35)' : 'rgba(79, 70, 229, 0.22)');
-        glow.addColorStop(1, isDark ? 'rgba(129, 140, 248, 0)' : 'rgba(79, 70, 229, 0)');
+        glow.addColorStop(0, isDark ? 'rgba(251, 191, 36, 0.85)' : 'rgba(217, 119, 6, 0.58)');
+        glow.addColorStop(0.35, isDark ? 'rgba(245, 158, 11, 0.35)' : 'rgba(217, 119, 6, 0.24)');
+        glow.addColorStop(1, isDark ? 'rgba(245, 158, 11, 0)' : 'rgba(217, 119, 6, 0)');
 
         ctx.fillStyle = glow;
         ctx.beginPath();
         ctx.arc(head.x, head.y, 9, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = isDark ? 'rgba(224, 231, 255, 0.92)' : 'rgba(79, 70, 229, 0.88)';
+        ctx.fillStyle = isDark ? 'rgba(254, 243, 199, 0.92)' : 'rgba(180, 83, 9, 0.88)';
         ctx.beginPath();
         ctx.arc(head.x, head.y, 1.8, 0, Math.PI * 2);
         ctx.fill();

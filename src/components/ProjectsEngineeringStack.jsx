@@ -531,7 +531,9 @@ export default function ProjectsEngineeringStack() {
                       onAnimationComplete={computeTraces}
                       aria-label={`Select layer ${proj.layerNumber}: ${proj.title}`}
                       animate={{
-                        transform: `translate3d(${xShift}px, ${yShift}px, ${zOffset}px)`,
+                        x: xShift,
+                        y: yShift,
+                        z: zOffset,
                       }}
                       transition={{
                         type: 'spring',

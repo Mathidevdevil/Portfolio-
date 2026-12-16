@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
+import useDarkMode from '../hooks/useDarkMode.js';
 
 function GlassWindowCard({
   card,
   index,
   isActive,
   isMobile,
+  isDark,
   prefersReducedMotion,
   onActivate,
   cardSizeClass = 'w-[440px]',
@@ -25,6 +27,30 @@ function GlassWindowCard({
       ? 'rotateY(26deg) rotateX(2deg) translateZ(55px) translateY(-10px)'
       : 'rotateY(26deg) rotateX(2deg) translateZ(0px) translateY(0px)';
 
+  const bgColor = isDark
+    ? isActive
+      ? '#121215'
+      : '#141417'
+    : isActive
+      ? '#FFFFFF'
+      : '#F5F4EF';
+
+  const borderStyle = isActive
+    ? isDark
+      ? '2px solid #E5A93C'
+      : '2px solid #D97706'
+    : isDark
+      ? '2px solid #26262A'
+      : '2px solid #E5E5E7';
+
+  const boxShadowStyle = isActive
+    ? isDark
+      ? '0 0 28px rgba(229, 169, 60, 0.35), 0 0 60px rgba(229, 169, 60, 0.14), inset 0 0 18px rgba(229, 169, 60, 0.08)'
+      : '0 16px 36px -8px rgba(217, 119, 6, 0.25), 0 0 24px rgba(245, 158, 11, 0.16), 0 4px 12px rgba(17, 17, 17, 0.08)'
+    : isDark
+      ? '0 20px 40px -16px rgba(0, 0, 0, 0.78)'
+      : '0 12px 28px -12px rgba(17, 17, 17, 0.12)';
+
   return (
     <div
       onMouseEnter={onActivate}
@@ -43,43 +69,41 @@ function GlassWindowCard({
       style={{
         transformOrigin: isMobile ? 'center center' : 'left center',
         transform: prefersReducedMotion ? 'none' : transformValue,
-        transformStyle: 'preserve-3d',
+        willChange: 'transform, box-shadow',
         zIndex: isActive ? 50 : 10 + index,
-        backgroundColor: isActive ? '#121215' : '#141417',
-        filter: isActive ? 'brightness(1)' : 'brightness(0.6)',
-        border: isActive ? '2px solid #E5A93C' : '1px solid #26262A',
-        boxShadow: isActive
-          ? '0 0 28px rgba(229, 169, 60, 0.35), 0 0 60px rgba(229, 169, 60, 0.14), inset 0 0 18px rgba(229, 169, 60, 0.08)'
-          : '0 20px 40px -16px rgba(0, 0, 0, 0.78)',
+        backgroundColor: bgColor,
+        filter: isActive ? 'brightness(1)' : isDark ? 'brightness(0.6)' : 'brightness(0.95)',
+        border: borderStyle,
+        boxShadow: boxShadowStyle,
         transition: transitionTiming,
       }}
-      className={`relative flex shrink-0 cursor-pointer flex-col overflow-hidden rounded-[12px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5A93C] ${cardHeightClass} ${
+      className={`relative flex shrink-0 cursor-pointer flex-col rounded-[12px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5A93C] ${cardHeightClass} ${
         isMobile
           ? 'w-[82vw] max-w-[340px] snap-center'
           : `${cardSizeClass} ${index > 0 ? overlapClass : ''}`
       }`}
     >
-      {/* Inner wrapper applies 0.38 inactive opacity while keeping the dark chassis opaque to prevent bleed-through */}
+      {/* Inner wrapper keeps border-radius clipping & dims inactive cards without layout shift */}
       <div
-        className="flex h-full flex-col transition-opacity duration-[350ms]"
+        className="flex h-full flex-col overflow-hidden rounded-[10px] transition-opacity duration-[350ms]"
         style={{
-          opacity: isActive ? 1 : 0.38,
+          opacity: isActive ? 1 : isDark ? 0.38 : 0.62,
           transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
         }}
       >
         {/* Window Chrome (36px height) */}
-        <div className="grid h-[36px] shrink-0 grid-cols-[auto_1fr_auto] items-center gap-2 border-b border-[#222226] px-3.5">
+        <div className="grid h-[36px] shrink-0 grid-cols-[auto_1fr_auto] items-center gap-2 border-b border-[#E5E5E7] bg-[#FAF9F6] px-3.5 dark:border-[#222226] dark:bg-transparent">
           <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#3A3A3E]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#3A3A3E]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#3A3A3E]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#D4D4D8] dark:bg-[#3A3A3E]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#D4D4D8] dark:bg-[#3A3A3E]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#D4D4D8] dark:bg-[#3A3A3E]" />
           </div>
 
-          <span className="truncate text-center font-mono text-[11px] tracking-[0.02em] text-[#A1A1AA]">
+          <span className="truncate text-center font-mono text-[11px] tracking-[0.02em] text-[#52525B] dark:text-[#A1A1AA]">
             {card.windowHeader}
           </span>
 
-          <span className="rounded-full border border-[#2E2E32] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#A1A1AA]">
+          <span className="rounded-full border border-[#E5E5E7] bg-white px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#52525B] dark:border-[#2E2E32] dark:bg-transparent dark:text-[#A1A1AA]">
             {card.pill}
           </span>
         </div>
@@ -91,18 +115,18 @@ function GlassWindowCard({
               boxedSpecs ? (
                 <div
                   key={row.label}
-                  className="rounded-lg border border-[#27272A] bg-[#18181C] px-3 py-2"
+                  className="rounded-lg border border-[#E5E5E7] bg-[#FAF9F6] px-3 py-2 dark:border-[#27272A] dark:bg-[#18181C]"
                 >
-                  <div className="font-mono text-[9px] font-medium uppercase tracking-[0.08em] text-[#71717A]">
+                  <div className="font-mono text-[9px] font-medium uppercase tracking-[0.08em] text-[#666666] dark:text-[#71717A]">
                     {row.label}
                   </div>
                   <p
                     className={`mt-0.5 text-[12px] leading-[1.35] ${
                       row.tone === 'amber'
-                        ? 'font-medium text-[#E5A93C]'
+                        ? 'font-medium text-[#B45309] dark:text-[#E5A93C]'
                         : row.tone === 'emerald'
-                          ? 'text-[#10B981]'
-                          : 'text-[#FAFAFA]'
+                          ? 'text-[#059669] dark:text-[#10B981]'
+                          : 'text-[#111111] dark:text-[#FAFAFA]'
                     }`}
                   >
                     {row.value}
@@ -110,10 +134,12 @@ function GlassWindowCard({
                 </div>
               ) : (
                 <div key={row.label} className="space-y-0.5">
-                  <div className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#71717A]">
+                  <div className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#666666] dark:text-[#71717A]">
                     {row.label}
                   </div>
-                  <p className="text-[13px] leading-[1.45] text-[#FAFAFA]">{row.value}</p>
+                  <p className="text-[13px] leading-[1.45] text-[#111111] dark:text-[#FAFAFA]">
+                    {row.value}
+                  </p>
                 </div>
               )
             )}
@@ -123,12 +149,12 @@ function GlassWindowCard({
             <div
               className={
                 boxedSpecs
-                  ? 'rounded-lg border border-[#27272A] bg-[#18181C] px-3 py-2'
-                  : 'space-y-1.5 border-t border-[#222226] pt-2.5'
+                  ? 'rounded-lg border border-[#E5E5E7] bg-[#FAF9F6] px-3 py-2 dark:border-[#27272A] dark:bg-[#18181C]'
+                  : 'space-y-1.5 border-t border-[#E5E5E7] pt-2.5 dark:border-[#222226]'
               }
             >
               <div
-                className={`font-mono font-medium uppercase tracking-[0.08em] text-[#71717A] ${
+                className={`font-mono font-medium uppercase tracking-[0.08em] text-[#666666] dark:text-[#71717A] ${
                   boxedSpecs ? 'mb-1 text-[9px]' : 'text-[10px]'
                 }`}
               >
@@ -140,8 +166,8 @@ function GlassWindowCard({
                     key={item}
                     className={`rounded border px-2 py-0.5 font-mono text-[10px] tracking-[0.02em] transition-colors duration-300 ${
                       isActive
-                        ? 'border-[#E5A93C]/40 bg-[#E5A93C]/10 text-[#FAFAFA]'
-                        : 'border-[#26262A] bg-[#141417] text-[#A1A1AA]'
+                        ? 'border-[#D97706]/40 bg-[#FEF3C7]/70 text-[#111111] dark:border-[#E5A93C]/40 dark:bg-[#E5A93C]/10 dark:text-[#FAFAFA]'
+                        : 'border-[#E5E5E7] bg-white text-[#52525B] dark:border-[#26262A] dark:bg-[#141417] dark:text-[#A1A1AA]'
                     }`}
                   >
                     [ {item} ]
@@ -157,7 +183,7 @@ function GlassWindowCard({
 }
 
 /**
- * Shared 3D perspective overlapping glass-window deck section engine.
+ * Shared 3D perspective overlapping glass-window deck section engine (Light + Dark mode).
  */
 export default function PerspectiveGlassDeck({
   id,
@@ -171,6 +197,7 @@ export default function PerspectiveGlassDeck({
   boxedSpecs = false,
 }) {
   const prefersReducedMotion = Boolean(useReducedMotion());
+  const isDark = useDarkMode();
   const [activeIndex, setActiveIndex] = useState(0);
   const mobileCarouselRef = useRef(null);
   const mobileItemRefs = useRef([]);
@@ -189,7 +216,6 @@ export default function PerspectiveGlassDeck({
     [prefersReducedMotion]
   );
 
-  // Sync centered card on mobile horizontal snap scroll
   useEffect(() => {
     const container = mobileCarouselRef.current;
     if (!container) return undefined;
@@ -227,19 +253,19 @@ export default function PerspectiveGlassDeck({
     <section
       id={id}
       aria-labelledby={`${id}-deck-heading`}
-      className={`w-full overflow-hidden bg-[#0B0B0D] px-5 py-16 text-[#FAFAFA] sm:px-8 min-[900px]:py-24 ${
-        withTopDivider ? 'border-t border-[#1E1E22]' : ''
+      className={`w-full overflow-hidden bg-[#FAF9F6] px-5 py-16 text-[#111111] transition-colors duration-200 dark:bg-[#0B0B0D] dark:text-[#FAFAFA] sm:px-8 min-[900px]:py-24 ${
+        withTopDivider ? 'border-t border-[#E5E5E7] dark:border-[#1E1E22]' : ''
       }`}
     >
       <div className="mx-auto max-w-[1200px]">
         {/* Section Header */}
         <header className="mb-8 min-[900px]:mb-12">
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#8E8E93]">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#666666] dark:text-[#8E8E93]">
             {eyebrow}
           </p>
           <h2
             id={`${id}-deck-heading`}
-            className="mt-2 font-sans text-[28px] font-bold leading-[1.15] tracking-[-0.03em] text-[#FAFAFA] sm:text-[32px]"
+            className="mt-2 font-sans text-[28px] font-bold leading-[1.15] tracking-[-0.03em] text-[#111111] dark:text-[#FAFAFA] sm:text-[32px]"
           >
             {heading}
           </h2>
@@ -261,6 +287,7 @@ export default function PerspectiveGlassDeck({
                   index={idx}
                   isActive={activeIndex === idx}
                   isMobile={false}
+                  isDark={isDark}
                   prefersReducedMotion={prefersReducedMotion}
                   onActivate={() => setActiveIndex(idx)}
                   cardSizeClass={cardSizeClass}
@@ -291,21 +318,27 @@ export default function PerspectiveGlassDeck({
                   >
                     <span
                       className={`font-sans text-[16px] font-semibold tracking-[-0.02em] transition-colors duration-300 ${
-                        isActive ? 'text-[#E5A93C]' : 'text-[#71717A]'
+                        isActive
+                          ? 'text-[#B45309] dark:text-[#E5A93C]'
+                          : 'text-[#71717A]'
                       }`}
                     >
                       {card.bottomTitle}
                     </span>
                     <span
                       className={`mt-1 text-[13px] transition-colors duration-300 ${
-                        isActive ? 'text-[#D4D4D8]' : 'text-[#52525B]'
+                        isActive
+                          ? 'text-[#111111] dark:text-[#D4D4D8]'
+                          : 'text-[#8E8E93] dark:text-[#52525B]'
                       }`}
                     >
                       {card.subtitle}
                     </span>
                     <span
                       className={`mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors duration-300 ${
-                        isActive ? 'text-[#A1A1AA]' : 'text-[#3F3F46]'
+                        isActive
+                          ? 'text-[#52525B] dark:text-[#A1A1AA]'
+                          : 'text-[#A1A1AA] dark:text-[#3F3F46]'
                       }`}
                     >
                       <span
@@ -314,8 +347,8 @@ export default function PerspectiveGlassDeck({
                           card.isEmeraldStatus
                             ? 'text-[#10B981]'
                             : isActive
-                              ? 'text-[#A1A1AA]'
-                              : 'text-[#3F3F46]'
+                              ? 'text-[#B45309] dark:text-[#A1A1AA]'
+                              : 'text-[#A1A1AA] dark:text-[#3F3F46]'
                         }
                       >
                         {card.isEmeraldStatus ? '●' : '◆'}
@@ -329,7 +362,7 @@ export default function PerspectiveGlassDeck({
           </div>
         </div>
 
-        {/* Responsive Mobile / Tablet Fallback (<900px): angled 3D tilt in horizontal snap-scroll carousel */}
+        {/* Responsive Mobile / Tablet Fallback (<900px) */}
         <div className="min-[900px]:hidden">
           <div
             ref={mobileCarouselRef}
@@ -353,6 +386,7 @@ export default function PerspectiveGlassDeck({
                   index={idx}
                   isActive={activeIndex === idx}
                   isMobile
+                  isDark={isDark}
                   prefersReducedMotion={prefersReducedMotion}
                   onActivate={() => selectCard(idx, true)}
                   cardHeightClass={cardHeightClass}
@@ -371,7 +405,9 @@ export default function PerspectiveGlassDeck({
                 onClick={() => selectCard(idx, true)}
                 aria-label={`View ${card.bottomTitle}`}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
-                  activeIndex === idx ? 'w-6 bg-[#E5A93C]' : 'w-2 bg-[#2E2E32]'
+                  activeIndex === idx
+                    ? 'w-6 bg-[#D97706] dark:bg-[#E5A93C]'
+                    : 'w-2 bg-[#D4D4D8] dark:bg-[#2E2E32]'
                 }`}
               />
             ))}
@@ -387,25 +423,29 @@ export default function PerspectiveGlassDeck({
                   type="button"
                   onClick={() => selectCard(idx, true)}
                   aria-pressed={isActive}
-                  className="flex cursor-pointer flex-col items-start rounded-lg border border-[#1E1E22] bg-[#121215]/60 p-3.5 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5A93C]"
+                  className="flex cursor-pointer flex-col items-start rounded-lg border border-[#E5E5E7] bg-white p-3.5 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5A93C] dark:border-[#1E1E22] dark:bg-[#121215]/60"
                 >
                   <span
                     className={`font-sans text-[14.5px] font-semibold tracking-[-0.02em] transition-colors duration-300 ${
-                      isActive ? 'text-[#E5A93C]' : 'text-[#71717A]'
+                      isActive ? 'text-[#B45309] dark:text-[#E5A93C]' : 'text-[#71717A]'
                     }`}
                   >
                     {card.bottomTitle}
                   </span>
                   <span
                     className={`mt-0.5 text-[12.5px] transition-colors duration-300 ${
-                      isActive ? 'text-[#D4D4D8]' : 'text-[#52525B]'
+                      isActive
+                        ? 'text-[#111111] dark:text-[#D4D4D8]'
+                        : 'text-[#8E8E93] dark:text-[#52525B]'
                     }`}
                   >
                     {card.subtitle}
                   </span>
                   <span
                     className={`mt-1.5 inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.06em] transition-colors duration-300 ${
-                      isActive ? 'text-[#A1A1AA]' : 'text-[#52525B]'
+                      isActive
+                        ? 'text-[#52525B] dark:text-[#A1A1AA]'
+                        : 'text-[#A1A1AA] dark:text-[#3F3F46]'
                     }`}
                   >
                     <span
@@ -414,8 +454,8 @@ export default function PerspectiveGlassDeck({
                         card.isEmeraldStatus
                           ? 'text-[#10B981]'
                           : isActive
-                            ? 'text-[#E5A93C]'
-                            : 'text-[#52525B]'
+                            ? 'text-[#B45309] dark:text-[#E5A93C]'
+                            : 'text-[#A1A1AA] dark:text-[#52525B]'
                       }
                     >
                       {card.isEmeraldStatus ? '●' : '◆'}
