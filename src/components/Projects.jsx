@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight, Github, X } from 'lucide-react';
 import { flagshipProject, portfolioContent, projectCategories } from '../data/portfolio.js';
 import VlsiStudioShowcase from './VlsiStudioShowcase.jsx';
+import ProjectsEngineeringStack from './ProjectsEngineeringStack.jsx';
 
 function ProjectDetailList({ title, items }) {
   if (!items?.length) return null;
@@ -101,11 +102,14 @@ export default function Projects() {
         </div>
 
         {showFlagship && (
-          <VlsiStudioShowcase
-            project={flagshipProject}
-            onOpenDetails={setSelectedProject}
-            prefersReducedMotion={prefersReducedMotion}
-          />
+          <>
+            <ProjectsEngineeringStack />
+            <VlsiStudioShowcase
+              project={flagshipProject}
+              onOpenDetails={setSelectedProject}
+              prefersReducedMotion={prefersReducedMotion}
+            />
+          </>
         )}
 
         {visibleCategories.length > 0 && (

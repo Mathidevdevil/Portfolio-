@@ -6,135 +6,143 @@
 
 :root {
   color-scheme: light;
-  --portfolio-bg: #FFFFFF;
-  --portfolio-bg-alt: #F5F5F7;
+  --portfolio-bg: #FAF9F6;
+  --portfolio-bg-alt: #F4F3EE;
   --portfolio-surface: #FFFFFF;
   --portfolio-surface-raised: #FFFFFF;
-  --portfolio-surface-deep: #F5F5F7;
-  --portfolio-card-on-base: #F5F5F7;
+  --portfolio-surface-deep: #FAF9F6;
+  --portfolio-card-on-base: #FFFFFF;
   --portfolio-card-on-alt: #FFFFFF;
-  --portfolio-chip-bg: #F5F5F7;
-  --portfolio-border: #D2D2D7;
-  --portfolio-text: #1D1D1F;
-  --portfolio-muted: #55555A;
-  --portfolio-dim: #59595E;
-  --portfolio-accent: #0066CC;
-  --portfolio-accent-strong: #0071E3;
-  --portfolio-action-hover: #0077ED;
-  --portfolio-action-pressed: #006EDB;
-  --portfolio-heading-start: #1D1D1F;
-  --portfolio-heading-mid: #1D1D1F;
-  --portfolio-heading-end: #55555A;
-  --portfolio-glow: rgba(0, 113, 227, 0.5);
-  --portfolio-glow-soft: rgba(0, 0, 0, 0.035);
-  --portfolio-grid: rgba(210, 210, 215, 0.28);
-  --portfolio-soft-surface: #F5F5F7;
-  --portfolio-soft-hover: rgba(0, 113, 227, 0.06);
+  --portfolio-chip-bg: rgba(245, 158, 11, 0.12);
+  --portfolio-chip-border: rgba(245, 158, 11, 0.30);
+  --portfolio-border: #E5E5E7;
+  --portfolio-text: #111111;
+  --portfolio-muted: #666666;
+  --portfolio-dim: #666666;
+  --portfolio-accent: #B45309;
+  --portfolio-accent-violet: #F59E0B;
+  --portfolio-accent-strong: #F59E0B;
+  --portfolio-accent-ink: #111111;
+  --portfolio-action-hover: #FBBF24;
+  --portfolio-action-pressed: #D97706;
+  --portfolio-heading-start: #111111;
+  --portfolio-heading-mid: #111111;
+  --portfolio-heading-end: #666666;
+  --portfolio-glow: rgba(245, 158, 11, 0.28);
+  --portfolio-glow-soft: rgba(17, 17, 17, 0.03);
+  --portfolio-grid: rgba(229, 229, 231, 0.65);
+  --portfolio-soft-surface: #FAF9F6;
+  --portfolio-soft-hover: rgba(245, 158, 11, 0.08);
   --portfolio-card-wash: transparent;
-  --portfolio-icon-tint: #F5F5F7;
-  --portfolio-nav-surface: rgba(255, 255, 255, 0.72);
-  --portfolio-nav-border: rgba(210, 210, 215, 0.8);
-  --portfolio-focus-ring: rgba(0, 113, 227, 0.5);
-  --portfolio-focus-wash: rgba(0, 113, 227, 0.06);
-  --portfolio-grid-line: rgba(210, 210, 215, 0.72);
-  --portfolio-cursor-wash: rgba(29, 29, 31, 0.035);
-  --education-photo-overlay: rgba(255, 255, 255, 0.84);
-  --portfolio-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --portfolio-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --portfolio-icon-tint: rgba(245, 158, 11, 0.10);
+  --portfolio-nav-surface: rgba(250, 249, 246, 0.88);
+  --portfolio-nav-border: #E5E5E7;
+  --portfolio-focus-ring: rgba(245, 158, 11, 0.65);
+  --portfolio-focus-wash: rgba(245, 158, 11, 0.12);
+  --portfolio-grid-line: rgba(229, 229, 231, 0.75);
+  --portfolio-cursor-wash: rgba(245, 158, 11, 0.06);
+  --education-photo-overlay: rgba(250, 249, 246, 0.90);
+  --portfolio-font: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --portfolio-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --portfolio-content-width: 1120px;
-  --portfolio-gutter: clamp(20px, 5vw, 72px);
-  --portfolio-radius-sm: 10px;
-  --portfolio-radius-md: 16px;
-  --portfolio-radius-lg: 22px;
-  --portfolio-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  --portfolio-gutter: clamp(18px, 4.5vw, 64px);
+  --portfolio-radius-sm: 12px;
+  --portfolio-radius-md: 20px;
+  --portfolio-radius-lg: 28px;
+  --portfolio-shadow: 0 1px 2px rgba(17, 17, 17, 0.04), 0 12px 32px -8px rgba(17, 17, 17, 0.08);
+  --portfolio-shadow-hover: 0 8px 24px -6px rgba(245, 158, 11, 0.22), 0 16px 40px -12px rgba(17, 17, 17, 0.12);
   --learning-terminal-bg: #FFFFFF;
-  --learning-terminal-titlebar-bg: #F5F5F7;
-  --learning-terminal-border: #D2D2D7;
-  --learning-terminal-text: #1D1D1F;
-  --learning-terminal-muted: #6E6E73;
-  --learning-terminal-detail: #424245;
-  --learning-terminal-learning: #8A4B00;
-  --learning-terminal-building: #006475;
-  --learning-terminal-done: #176B35;
-  --learning-terminal-link: #005BB5;
-  --learning-terminal-prompt: #16803C;
-  --apple-glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.60) 50%, rgba(255, 255, 255, 0.42) 100%);
-  --apple-glass-bg-subtle: rgba(255, 255, 255, 0.65);
-  --apple-glass-bg-hover: rgba(255, 255, 255, 0.95);
-  --apple-glass-border: rgba(255, 255, 255, 0.85);
-  --apple-glass-border-subtle: rgba(215, 222, 235, 0.6);
-  --apple-glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
-  --apple-glass-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
-  --apple-glass-shadow-hover: 0 14px 32px -4px rgba(15, 23, 42, 0.12), 0 0 16px -2px rgba(0, 113, 227, 0.18);
-  --apple-glass-blur: blur(12px);
+  --learning-terminal-titlebar-bg: #FAF9F6;
+  --learning-terminal-border: #E5E5E7;
+  --learning-terminal-text: #111111;
+  --learning-terminal-muted: #666666;
+  --learning-terminal-detail: #3F3F46;
+  --learning-terminal-learning: #B45309;
+  --learning-terminal-building: #D97706;
+  --learning-terminal-done: #059669;
+  --learning-terminal-link: #B45309;
+  --learning-terminal-prompt: #B45309;
+  --apple-glass-bg: #FFFFFF;
+  --apple-glass-bg-subtle: #FAF9F6;
+  --apple-glass-bg-hover: #FFFFFF;
+  --apple-glass-border: #E5E5E7;
+  --apple-glass-border-subtle: #E5E5E7;
+  --apple-glass-highlight: 0 0 0 0 transparent;
+  --apple-glass-shadow: 0 1px 2px rgba(17, 17, 17, 0.04), 0 12px 32px -8px rgba(17, 17, 17, 0.08);
+  --apple-glass-shadow-hover: 0 8px 24px -6px rgba(245, 158, 11, 0.22), 0 16px 40px -12px rgba(17, 17, 17, 0.12);
+  --apple-glass-blur: none;
   --apple-glass-blur-sm: none;
-  --apple-ambient-glow-1: rgba(0, 113, 227, 0.16);
-  --apple-ambient-glow-2: rgba(139, 92, 246, 0.14);
-  --apple-ambient-glow-3: rgba(14, 165, 233, 0.15);
-  --apple-ambient-glow-4: rgba(236, 72, 153, 0.10);
+  --apple-ambient-glow-1: rgba(245, 158, 11, 0.07);
+  --apple-ambient-glow-2: rgba(217, 119, 6, 0.05);
+  --apple-ambient-glow-3: rgba(251, 191, 36, 0.05);
+  --apple-ambient-glow-4: rgba(245, 158, 11, 0.03);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --portfolio-bg: #0c0e13;
-  --portfolio-bg-alt: #141821;
-  --portfolio-surface: #151922;
-  --portfolio-surface-raised: #191E29;
-  --portfolio-surface-deep: #11151D;
-  --portfolio-card-on-base: #151922;
-  --portfolio-card-on-alt: #11151D;
-  --portfolio-chip-bg: #151922;
-  --portfolio-border: #384050;
-  --portfolio-text: #F4F7FB;
-  --portfolio-muted: #9AA3B2;
-  --portfolio-dim: #86868B;
-  --portfolio-accent: #2997FF;
-  --portfolio-accent-strong: #0071E3;
-  --portfolio-action-hover: #0077ED;
-  --portfolio-action-pressed: #006EDB;
-  --portfolio-heading-start: #F5F5F7;
-  --portfolio-heading-mid: #F5F5F7;
-  --portfolio-heading-end: #A1A1A6;
-  --portfolio-glow: rgba(0, 113, 227, 0.5);
+  --portfolio-bg: #0A0A0C;
+  --portfolio-bg-alt: #0E0E12;
+  --portfolio-surface: #121216;
+  --portfolio-surface-raised: #16161B;
+  --portfolio-surface-deep: #08080A;
+  --portfolio-card-on-base: #121216;
+  --portfolio-card-on-alt: #121216;
+  --portfolio-chip-bg: rgba(245, 158, 11, 0.12);
+  --portfolio-chip-border: rgba(245, 158, 11, 0.30);
+  --portfolio-border: #27272A;
+  --portfolio-text: #FAFAFA;
+  --portfolio-muted: #8E8E93;
+  --portfolio-dim: #8E8E93;
+  --portfolio-accent: #F59E0B;
+  --portfolio-accent-violet: #FBBF24;
+  --portfolio-accent-strong: #F59E0B;
+  --portfolio-accent-ink: #111111;
+  --portfolio-action-hover: #FBBF24;
+  --portfolio-action-pressed: #D97706;
+  --portfolio-heading-start: #FAFAFA;
+  --portfolio-heading-mid: #FAFAFA;
+  --portfolio-heading-end: #8E8E93;
+  --portfolio-glow: rgba(245, 158, 11, 0.32);
   --portfolio-glow-soft: rgba(255, 255, 255, 0.025);
-  --portfolio-grid: rgba(66, 66, 69, 0.42);
-  --portfolio-soft-surface: #1D1D1F;
-  --portfolio-soft-hover: rgba(255, 255, 255, 0.06);
+  --portfolio-grid: rgba(39, 39, 42, 0.45);
+  --portfolio-soft-surface: #18181B;
+  --portfolio-soft-hover: rgba(245, 158, 11, 0.10);
   --portfolio-card-wash: transparent;
-  --portfolio-icon-tint: #1D1D1F;
-  --portfolio-nav-surface: rgba(29, 29, 31, 0.72);
-  --portfolio-nav-border: rgba(66, 66, 69, 0.8);
-  --portfolio-focus-ring: rgba(0, 113, 227, 0.5);
-  --portfolio-focus-wash: rgba(0, 113, 227, 0.12);
-  --portfolio-grid-line: #424245;
-  --portfolio-cursor-wash: rgba(245, 245, 247, 0.035);
-  --education-photo-overlay: rgba(22, 22, 23, 0.82);
-  --portfolio-shadow: 0 8px 30px rgba(0, 0, 0, 0.24);
-  --learning-terminal-bg: #101318;
-  --learning-terminal-titlebar-bg: #191D24;
-  --learning-terminal-border: #34383F;
-  --learning-terminal-text: #F1F4F8;
-  --learning-terminal-muted: #A9B1BD;
-  --learning-terminal-detail: #C1C8D2;
-  --learning-terminal-learning: #FFC66D;
-  --learning-terminal-building: #67D9E8;
-  --learning-terminal-done: #79D99A;
-  --learning-terminal-link: #83C7FF;
-  --learning-terminal-prompt: #65D9A4;
-  --apple-glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(255, 255, 255, 0.01) 100%), rgba(20, 22, 32, 0.72);
-  --apple-glass-bg-subtle: rgba(255, 255, 255, 0.05);
-  --apple-glass-bg-hover: rgba(255, 255, 255, 0.12);
-  --apple-glass-border: rgba(255, 255, 255, 0.18);
-  --apple-glass-border-subtle: rgba(255, 255, 255, 0.10);
-  --apple-glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
-  --apple-glass-shadow: 0 10px 30px -6px rgba(0, 0, 0, 0.6);
-  --apple-glass-shadow-hover: 0 16px 40px -6px rgba(0, 0, 0, 0.75), 0 0 20px -2px rgba(0, 113, 227, 0.35);
-  --apple-glass-blur: blur(12px);
+  --portfolio-icon-tint: rgba(245, 158, 11, 0.12);
+  --portfolio-nav-surface: rgba(10, 10, 12, 0.85);
+  --portfolio-nav-border: #27272A;
+  --portfolio-focus-ring: rgba(245, 158, 11, 0.65);
+  --portfolio-focus-wash: rgba(245, 158, 11, 0.14);
+  --portfolio-grid-line: #27272A;
+  --portfolio-cursor-wash: rgba(245, 158, 11, 0.06);
+  --education-photo-overlay: rgba(18, 18, 22, 0.88);
+  --portfolio-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 16px 40px -12px rgba(0, 0, 0, 0.65);
+  --portfolio-shadow-hover: 0 0 32px rgba(245, 158, 11, 0.22), 0 22px 44px -12px rgba(0, 0, 0, 0.78);
+  --learning-terminal-bg: #121216;
+  --learning-terminal-titlebar-bg: #0D0D10;
+  --learning-terminal-border: #27272A;
+  --learning-terminal-text: #FAFAFA;
+  --learning-terminal-muted: #8E8E93;
+  --learning-terminal-detail: #D4D4D8;
+  --learning-terminal-learning: #FBBF24;
+  --learning-terminal-building: #F59E0B;
+  --learning-terminal-done: #10B981;
+  --learning-terminal-link: #F59E0B;
+  --learning-terminal-prompt: #F59E0B;
+  --apple-glass-bg: #121216;
+  --apple-glass-bg-subtle: #18181B;
+  --apple-glass-bg-hover: #18181B;
+  --apple-glass-border: #27272A;
+  --apple-glass-border-subtle: #27272A;
+  --apple-glass-highlight: 0 0 0 0 transparent;
+  --apple-glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 16px 40px -12px rgba(0, 0, 0, 0.65);
+  --apple-glass-shadow-hover: 0 0 32px rgba(245, 158, 11, 0.22), 0 22px 44px -12px rgba(0, 0, 0, 0.78);
+  --apple-glass-blur: none;
   --apple-glass-blur-sm: none;
-  --apple-ambient-glow-1: rgba(0, 113, 227, 0.28);
-  --apple-ambient-glow-2: rgba(139, 92, 246, 0.24);
-  --apple-ambient-glow-3: rgba(6, 182, 212, 0.24);
-  --apple-ambient-glow-4: rgba(236, 72, 153, 0.16);
+  --apple-ambient-glow-1: rgba(245, 158, 11, 0.14);
+  --apple-ambient-glow-2: rgba(217, 119, 6, 0.10);
+  --apple-ambient-glow-3: rgba(251, 191, 36, 0.08);
+  --apple-ambient-glow-4: rgba(245, 158, 11, 0.05);
 }
 
 .portfolio-app {
@@ -189,14 +197,14 @@
   height: 220px;
   transform: translate(-50%, -60%);
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(0, 113, 227, 0.12) 0%, rgba(255, 255, 255, 0.05) 35%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.16) 0%, rgba(217, 119, 6, 0.07) 35%, transparent 70%);
   pointer-events: none;
   opacity: 0;
   animation: apple-hello-glow-fade 900ms ease 1.9s forwards;
 }
 
 :root[data-theme="dark"] .loading-intro-glow {
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.10) 0%, rgba(0, 113, 227, 0.08) 40%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.22) 0%, rgba(251, 191, 36, 0.10) 40%, transparent 70%);
 }
 
 .apple-hello-svg {
@@ -306,8 +314,8 @@
   }
 
   ::selection {
-    background: #0071E3;
-    color: #FFFFFF;
+    background: #F59E0B;
+    color: #111111;
   }
 
   * {
@@ -496,11 +504,15 @@
 }
 
 .site-header {
-  position: fixed;
+  position: sticky;
   z-index: 50;
-  inset: 18px 0 auto;
-  padding-inline: max(16px, var(--portfolio-gutter));
-  pointer-events: none;
+  top: 0;
+  border-bottom: 1px solid var(--portfolio-nav-border);
+  background: var(--portfolio-nav-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding-inline: var(--portfolio-gutter);
+  transition: background-color 200ms ease, border-color 200ms ease;
 }
 
 .skip-link {
@@ -527,7 +539,7 @@
   position: fixed;
   z-index: 60;
   inset: 0 0 auto;
-  height: 2px;
+  height: 2.5px;
   overflow: hidden;
   background: transparent;
   pointer-events: none;
@@ -537,7 +549,7 @@
   width: 100%;
   height: 100%;
   display: block;
-  background: var(--portfolio-accent-strong);
+  background: linear-gradient(90deg, #F59E0B 0%, #FBBF24 100%);
   transform: scaleX(0);
   transform-origin: left;
   will-change: transform;
@@ -554,52 +566,44 @@
 
 .site-nav {
   width: min(100%, var(--portfolio-content-width));
-  min-height: 54px;
+  min-height: 64px;
   margin-inline: auto;
-  padding: 6px 8px 6px 17px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  border: 1px solid var(--apple-glass-border);
-  border-radius: 999px;
-  background: var(--apple-glass-bg);
-  box-shadow: var(--apple-glass-shadow), var(--apple-glass-highlight);
+  gap: 16px;
   color: var(--portfolio-text);
-  backdrop-filter: var(--apple-glass-blur);
-  -webkit-backdrop-filter: var(--apple-glass-blur);
-  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease, color 180ms ease;
-  pointer-events: auto;
+  position: relative;
 }
 
 .site-brand {
   flex: 0 0 auto;
   color: var(--portfolio-text);
-  font: 650 16px/1 var(--portfolio-font);
-  letter-spacing: -0.055em;
+  font: 700 17px/1 var(--portfolio-font);
+  letter-spacing: -0.04em;
   text-decoration: none;
 }
 
 .site-brand span {
-  color: var(--portfolio-text);
+  color: var(--portfolio-accent);
 }
 
 .site-nav-links {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(7px, 1.25vw, 19px);
+  gap: clamp(2px, 0.7vw, 8px);
 }
 
 .site-nav-link {
   position: relative;
-  padding: 6px 12px;
+  padding: 6px 11px;
   border-radius: 999px;
   color: var(--portfolio-muted);
-  font: 500 12px/1.2 var(--portfolio-font);
+  font: 500 13px/1.2 var(--portfolio-font);
   text-decoration: none;
   white-space: nowrap;
-  transition: color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+  transition: color 160ms ease, background-color 160ms ease;
 }
 
 .site-nav-link::after {
@@ -608,34 +612,48 @@
 
 .site-nav-link:hover {
   color: var(--portfolio-text);
-  background: var(--apple-glass-bg-subtle);
+  background: var(--portfolio-soft-hover);
 }
 
 .site-nav-link.is-active {
-  color: var(--portfolio-text);
-  background: var(--apple-glass-bg-hover);
-  border: 1px solid var(--apple-glass-border-subtle);
-  box-shadow: var(--apple-glass-highlight), 0 2px 10px rgba(0, 0, 0, 0.08);
+  color: var(--portfolio-accent);
+  background: var(--portfolio-chip-bg);
+  font-weight: 600;
 }
 
 .site-nav-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+}
+
+.site-nav-cta {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--portfolio-accent-strong);
+  color: var(--portfolio-accent-ink);
+  font: 600 12.5px/1.2 var(--portfolio-font);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  box-shadow: 0 2px 12px -2px rgba(245, 158, 11, 0.42);
+}
+
+.site-nav-cta:hover {
+  background: var(--portfolio-action-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -2px rgba(245, 158, 11, 0.48);
 }
 
 .theme-toggle,
 .menu-toggle {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   display: inline-grid;
   place-items: center;
-  border: 1px solid var(--apple-glass-border-subtle);
+  border: 1px solid var(--portfolio-border);
   border-radius: 999px;
-  background: var(--apple-glass-bg-subtle);
-  backdrop-filter: var(--apple-glass-blur-sm);
-  -webkit-backdrop-filter: var(--apple-glass-blur-sm);
-  box-shadow: var(--apple-glass-highlight);
+  background: var(--portfolio-surface);
   color: var(--portfolio-muted);
   cursor: pointer;
   transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
@@ -657,14 +675,13 @@
 .portfolio-hero {
   position: relative;
   isolation: isolate;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: 132px var(--portfolio-gutter) 96px;
+  min-height: clamp(620px, 86vh, 840px);
+  padding: clamp(72px, 10vw, 118px) var(--portfolio-gutter) clamp(72px, 9vw, 108px);
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: #0c0e13;
-  color: #f4f7fb;
+  background: var(--portfolio-bg);
+  color: var(--portfolio-text);
   font-family: var(--portfolio-font);
 }
 
@@ -689,6 +706,12 @@
 .hero-poster-bg,
 .hero-video-bg {
   object-fit: cover;
+  opacity: 0.14;
+}
+
+:root[data-theme="dark"] .hero-poster-bg,
+:root[data-theme="dark"] .hero-video-bg {
+  opacity: 0.42;
 }
 
 .hero-video-bg {
@@ -697,7 +720,11 @@
 }
 
 .hero-video-bg.is-ready {
-  opacity: 1;
+  opacity: 0.14;
+}
+
+:root[data-theme="dark"] .hero-video-bg.is-ready {
+  opacity: 0.42;
 }
 
 .hero-video-overlay {
@@ -705,9 +732,23 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background:
-    radial-gradient(circle at 70% 20%, rgba(80, 140, 255, 0.18), transparent 55%),
-    linear-gradient(180deg, rgba(12, 14, 19, 0.65) 0%, rgba(12, 14, 19, 0.85) 100%);
+  background-image:
+    radial-gradient(circle 780px at 68% 18%, rgba(245, 158, 11, 0.12), transparent 60%),
+    radial-gradient(circle 620px at 20% 80%, rgba(217, 119, 6, 0.08), transparent 60%),
+    linear-gradient(to right, rgba(229, 229, 231, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(229, 229, 231, 0.55) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(250, 249, 246, 0.78) 0%, rgba(250, 249, 246, 0.92) 100%);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px, 100% 100%;
+}
+
+:root[data-theme="dark"] .hero-video-overlay {
+  background-image:
+    radial-gradient(circle 780px at 68% 18%, rgba(245, 158, 11, 0.14), transparent 60%),
+    radial-gradient(circle 620px at 20% 80%, rgba(251, 191, 36, 0.08), transparent 60%),
+    linear-gradient(to right, rgba(28, 28, 33, 0.7) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 28, 33, 0.7) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(10, 10, 12, 0.72) 0%, rgba(10, 10, 12, 0.92) 100%);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px, 100% 100%;
 }
 
 @media (max-width: 767px), (prefers-reduced-motion: reduce) {
@@ -719,7 +760,7 @@
 .hero-layout {
   position: relative;
   z-index: 2;
-  width: min(100%, 1040px);
+  width: min(100%, var(--portfolio-content-width));
   margin-inline: auto;
   display: block;
 }
@@ -738,18 +779,18 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 8px 15px;
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-  color: #f4f7fb;
+  padding: 7px 15px;
+  background: var(--portfolio-surface);
+  border: 1px solid var(--portfolio-border);
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  color: var(--portfolio-text);
   font: 500 12px/1.2 var(--portfolio-mono);
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 
 .hero-status-dot {
+  position: relative;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -760,33 +801,46 @@
 .hero-title {
   max-width: 820px;
   margin: 0;
-  color: #f4f7fb;
+  color: var(--portfolio-text);
   font-family: var(--portfolio-font);
-  font-size: clamp(46px, 7.2vw, 86px);
-  font-weight: 700;
-  letter-spacing: -0.05em;
-  line-height: 1.02;
+  font-size: clamp(46px, 6.2vw, 72px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
   text-wrap: balance;
 }
 
 .hero-title-role {
   display: block;
   margin-top: 10px;
-  font-size: clamp(22px, 3vw, 36px);
-  font-weight: 550;
+  font-size: clamp(24px, 3.2vw, 38px);
+  font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.25;
-  color: rgba(244, 247, 251, 0.86);
+  line-height: 1.22;
+}
+
+.hero-gradient-text {
+  background: linear-gradient(135deg, #B45309 0%, #F59E0B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme="dark"] .hero-gradient-text {
+  background: linear-gradient(135deg, #F59E0B 0%, #FDE68A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero-tagline {
-  max-width: 560px;
+  max-width: 600px;
   margin: 22px 0 0;
-  color: #9aa3b2;
-  font-size: clamp(16px, 1.9vw, 20px);
+  color: var(--portfolio-muted);
+  font-size: clamp(16px, 1.8vw, 19px);
   font-weight: 450;
-  letter-spacing: -0.02em;
-  line-height: 1.55;
+  letter-spacing: -0.015em;
+  line-height: 1.65;
 }
 
 .hero-actions {
@@ -799,17 +853,17 @@
 }
 
 .hero-button {
-  min-height: 48px;
+  min-height: 46px;
   padding: 0 22px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 9px;
   border: 1px solid var(--portfolio-border);
-  border-radius: 14px;
-  font: 550 14px/1 var(--portfolio-font);
+  border-radius: 999px;
+  font: 600 14px/1 var(--portfolio-font);
   text-decoration: none;
-  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease, background-color 200ms ease, color 200ms ease;
 }
 
 .hero-button:hover {
@@ -825,51 +879,46 @@
 }
 
 .hero-button-primary {
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: 14px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0) 100%), #0071E3;
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.45), 0 8px 24px -2px rgba(0, 113, 227, 0.45);
-  color: #FFFFFF;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--portfolio-accent-strong);
+  border-radius: 999px;
+  background: var(--portfolio-accent-strong);
+  box-shadow: 0 4px 16px -2px rgba(245, 158, 11, 0.38);
+  color: var(--portfolio-accent-ink);
 }
 
 .hero-button-primary:hover {
-  border-color: rgba(255, 255, 255, 0.45);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.08) 55%, rgba(255, 255, 255, 0) 100%), #0077ED;
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.6), 0 12px 32px -2px rgba(0, 113, 227, 0.6);
+  border-color: var(--portfolio-action-hover);
+  background: var(--portfolio-action-hover);
+  box-shadow: 0 10px 24px -4px rgba(245, 158, 11, 0.45);
 }
 
 .hero-button-ghost {
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-  color: #f4f7fb;
+  background: var(--portfolio-surface);
+  border: 1px solid var(--portfolio-border);
+  border-radius: 999px;
+  color: var(--portfolio-text);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
 
 .hero-button-ghost:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.28);
-  color: #ffffff;
-  box-shadow: 0 10px 28px -4px rgba(0, 0, 0, 0.45);
+  background: var(--portfolio-soft-surface);
+  border-color: var(--portfolio-accent);
+  color: var(--portfolio-accent);
+  box-shadow: var(--portfolio-shadow);
 }
 
 .hero-button-secondary {
-  border: 1px solid var(--apple-glass-border);
-  border-radius: 14px;
-  background: var(--apple-glass-bg);
-  backdrop-filter: var(--apple-glass-blur-sm);
-  -webkit-backdrop-filter: var(--apple-glass-blur-sm);
-  box-shadow: var(--apple-glass-highlight), 0 8px 24px -4px rgba(0, 0, 0, 0.12);
+  border: 1px solid var(--portfolio-border);
+  border-radius: 999px;
+  background: var(--portfolio-surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
   color: var(--portfolio-text);
 }
 
 .hero-button-secondary:hover {
-  border-color: var(--apple-glass-border);
-  background: var(--apple-glass-bg-hover);
-  box-shadow: var(--apple-glass-highlight), 0 12px 32px -4px rgba(0, 113, 227, 0.25);
+  border-color: var(--portfolio-accent);
+  background: var(--portfolio-chip-bg);
+  box-shadow: var(--portfolio-shadow);
   color: var(--portfolio-accent);
 }
 
@@ -878,9 +927,9 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 18px 0;
-  background: #0c0e13;
-  border-block: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px 0;
+  background: var(--portfolio-bg-alt);
+  border-block: 1px solid var(--portfolio-border);
 }
 
 .hero-marquee-track {
@@ -903,7 +952,7 @@
 
 .hero-marquee-item {
   padding-inline: 18px;
-  color: #9aa3b2;
+  color: var(--portfolio-muted);
   font: 500 12px/1 var(--portfolio-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -911,7 +960,8 @@
 }
 
 .hero-marquee-dot {
-  color: rgba(120, 160, 255, 0.5);
+  color: var(--portfolio-accent);
+  opacity: 0.55;
   font-size: 14px;
   line-height: 1;
 }
@@ -1156,35 +1206,29 @@
 
 .portfolio-section {
   position: relative;
-  padding: clamp(88px, 11vw, 140px) var(--portfolio-gutter);
+  padding: clamp(96px, 10vw, 128px) var(--portfolio-gutter);
   background: var(--portfolio-bg);
   color: var(--portfolio-text);
   font-family: var(--portfolio-font);
   transition: background-color 180ms ease, color 180ms ease;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   content-visibility: auto;
   contain-intrinsic-size: 1px 700px;
 }
 
 .about-section,
 .projects-section,
+.learning-section,
 .certifications-section {
-  background:
-    radial-gradient(circle 950px at 15% 20%, var(--apple-ambient-glow-1) 0%, transparent 65%),
-    radial-gradient(circle 900px at 85% 80%, var(--apple-ambient-glow-2) 0%, transparent 65%),
-    radial-gradient(circle 750px at 50% 50%, var(--apple-ambient-glow-4) 0%, transparent 58%),
-    var(--portfolio-bg-alt);
+  background: var(--portfolio-bg-alt);
 }
 
 .experience-section,
 .products-section,
 .skills-section,
 .contact-section {
-  background:
-    radial-gradient(circle 950px at 85% 15%, var(--apple-ambient-glow-3) 0%, transparent 65%),
-    radial-gradient(circle 900px at 15% 85%, var(--apple-ambient-glow-1) 0%, transparent 65%),
-    radial-gradient(circle 800px at 50% 45%, var(--apple-ambient-glow-2) 0%, transparent 58%),
-    var(--portfolio-bg);
+  background: var(--portfolio-bg);
 }
 
 .about-layout {
@@ -1220,20 +1264,20 @@
 }
 
 .section-eyebrow {
-  margin: 0 0 16px;
-  color: var(--portfolio-muted);
-  font: 500 11px/1.5 var(--portfolio-mono);
-  letter-spacing: 0.12em;
+  margin: 0 0 12px;
+  color: var(--portfolio-accent);
+  font: 600 12px/1.4 var(--portfolio-font);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .section-title {
   margin: 0;
   color: var(--portfolio-text);
-  font-size: clamp(34px, 5vw, 52px);
-  font-weight: 650;
-  letter-spacing: -0.07em;
-  line-height: 1.05;
+  font-size: clamp(34px, 4.4vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
 }
 
 .about-description {
@@ -1433,60 +1477,68 @@
 .experience-timeline {
   position: relative;
   display: grid;
-  gap: 16px;
+  gap: 20px;
+  counter-reset: exp-step;
 }
 
 .experience-progress-line {
   position: absolute;
-  top: 30px;
-  bottom: 30px;
-  left: 19px;
-  width: 2px;
+  top: 28px;
+  bottom: 28px;
+  left: 15px;
+  width: 1px;
   background: var(--portfolio-border);
   transform-origin: top;
 }
 
 .experience-item {
   position: relative;
-  padding-left: 56px;
+  padding-left: 52px;
+  counter-increment: exp-step;
 }
 
 .experience-marker {
   position: absolute;
   z-index: 1;
-  top: 27px;
-  left: 12px;
-  width: 15px;
-  height: 15px;
+  top: 22px;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
   border: 1px solid var(--portfolio-border);
   border-radius: 50%;
-  background: var(--portfolio-bg);
-  box-shadow: 0 0 0 5px var(--portfolio-bg);
+  background: var(--portfolio-surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  color: var(--portfolio-accent);
+  font: 600 11px/1 var(--portfolio-mono);
+}
+
+.experience-marker::after {
+  content: "0" counter(exp-step);
 }
 
 .experience-item:first-of-type .experience-marker {
   border-color: var(--portfolio-accent-strong);
   background: var(--portfolio-accent-strong);
+  color: var(--portfolio-accent-ink);
 }
 
 .experience-card {
   position: relative;
   isolation: isolate;
-  padding: clamp(22px, 3.4vw, 34px);
-  border: 1px solid var(--apple-glass-border);
-  border-radius: var(--portfolio-radius-lg);
-  background: var(--apple-glass-bg);
-  backdrop-filter: var(--apple-glass-blur);
-  -webkit-backdrop-filter: var(--apple-glass-blur);
-  box-shadow: var(--apple-glass-shadow), var(--apple-glass-highlight);
-  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
+  padding: clamp(22px, 3vw, 32px);
+  border: 1px solid var(--portfolio-border);
+  border-radius: var(--portfolio-radius-md);
+  background: var(--portfolio-surface);
+  box-shadow: var(--portfolio-shadow);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 
 .experience-card:hover {
   transform: translateY(-4px);
-  border-color: var(--apple-glass-border);
-  background: var(--apple-glass-bg-hover);
-  box-shadow: var(--apple-glass-shadow-hover), var(--apple-glass-highlight);
+  border-color: var(--portfolio-accent);
+  box-shadow: var(--portfolio-shadow-hover);
 }
 
 .experience-card h3 {
@@ -1770,10 +1822,10 @@
 }
 
 .project-filter.is-active {
-  border-color: rgba(255, 255, 255, 0.45);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0) 100%), var(--portfolio-accent-strong);
-  color: #FFFFFF;
-  box-shadow: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.7), 0 4px 16px rgba(0, 113, 227, 0.35);
+  border-color: var(--portfolio-accent-strong);
+  background: var(--portfolio-accent-strong);
+  color: var(--portfolio-accent-ink);
+  box-shadow: 0 4px 14px -2px rgba(245, 158, 11, 0.35);
 }
 
 .project-filter:focus-visible {
@@ -1912,10 +1964,10 @@
 }
 
 .vlsi-flow-tab.is-active {
-  border-color: rgba(255, 255, 255, 0.45);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0) 100%), var(--portfolio-accent-strong);
-  box-shadow: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.7), 0 6px 18px rgba(0, 113, 227, 0.35);
-  color: #FFFFFF;
+  border-color: var(--portfolio-accent-strong);
+  background: var(--portfolio-accent-strong);
+  box-shadow: 0 4px 14px -2px rgba(245, 158, 11, 0.35);
+  color: var(--portfolio-accent-ink);
 }
 
 .vlsi-flow-tab:focus-visible {
@@ -2086,17 +2138,15 @@
   isolation: isolate;
   min-width: 0;
   min-height: 290px;
-  padding: clamp(21px, 3vw, 30px);
+  padding: clamp(22px, 3vw, 30px);
   grid-column: span 7;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--apple-glass-border);
-  border-radius: var(--portfolio-radius-lg);
-  background: var(--apple-glass-bg);
-  backdrop-filter: var(--apple-glass-blur);
-  -webkit-backdrop-filter: var(--apple-glass-blur);
-  box-shadow: var(--apple-glass-shadow), var(--apple-glass-highlight);
-  transition: transform 220ms ease, background 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  border: 1px solid var(--portfolio-border);
+  border-radius: var(--portfolio-radius-md);
+  background: var(--portfolio-surface);
+  box-shadow: var(--portfolio-shadow);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
 }
 
 .project-card:nth-child(even) {
@@ -2110,9 +2160,8 @@
 
 .project-card:hover {
   transform: translateY(-4px);
-  background: var(--apple-glass-bg-hover);
-  border-color: var(--apple-glass-border);
-  box-shadow: var(--apple-glass-shadow-hover), var(--apple-glass-highlight);
+  border-color: var(--portfolio-accent);
+  box-shadow: var(--portfolio-shadow-hover);
 }
 
 .project-empty-slot {
@@ -2192,10 +2241,10 @@
 
 .project-icon-link:hover,
 .project-dialog-close:hover {
-  border-color: var(--apple-glass-border);
-  background: var(--apple-glass-bg-hover);
+  border-color: var(--portfolio-accent);
+  background: var(--portfolio-chip-bg);
   color: var(--portfolio-accent);
-  box-shadow: var(--apple-glass-highlight), 0 4px 14px rgba(0, 113, 227, 0.15);
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.20);
   transform: scale(1.05);
 }
 
@@ -2223,15 +2272,12 @@
 }
 
 .project-tag {
-  padding: 6px 11px;
-  border: 1px solid var(--apple-glass-border-subtle);
+  padding: 5px 12px;
+  border: 1px solid var(--portfolio-chip-border);
   border-radius: 999px;
-  background: var(--apple-glass-bg-subtle);
-  backdrop-filter: var(--apple-glass-blur-sm);
-  -webkit-backdrop-filter: var(--apple-glass-blur-sm);
-  box-shadow: var(--apple-glass-highlight);
-  color: var(--portfolio-text);
-  font: 11px/1.3 var(--portfolio-mono);
+  background: var(--portfolio-chip-bg);
+  color: var(--portfolio-accent);
+  font: 500 11px/1.3 var(--portfolio-mono);
 }
 
 .project-card-actions {
@@ -2441,10 +2487,10 @@
 }
 
 .product-filter.is-active {
-  border-color: rgba(255, 255, 255, 0.45);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0) 100%), var(--portfolio-accent-strong);
-  color: #FFFFFF;
-  box-shadow: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.7), 0 4px 16px rgba(0, 113, 227, 0.35);
+  border-color: var(--portfolio-accent-strong);
+  background: var(--portfolio-accent-strong);
+  color: var(--portfolio-accent-ink);
+  box-shadow: 0 4px 14px -2px rgba(245, 158, 11, 0.35);
 }
 
 .product-filter:focus-visible {
@@ -2586,11 +2632,9 @@
   display: grid;
   place-items: center;
   border-radius: 16px;
-  background: var(--apple-glass-bg);
-  border: 1px solid var(--apple-glass-border);
-  backdrop-filter: var(--apple-glass-blur-sm);
-  -webkit-backdrop-filter: var(--apple-glass-blur-sm);
-  box-shadow: var(--apple-glass-highlight), 0 6px 20px rgba(0, 113, 227, 0.25);
+  background: var(--portfolio-chip-bg);
+  border: 1px solid var(--portfolio-chip-border);
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.16);
   color: var(--portfolio-accent);
 }
 
@@ -2746,33 +2790,29 @@
 }
 
 .product-btn-primary {
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0) 100%), var(--portfolio-accent-strong);
-  box-shadow: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.7), 0 6px 20px rgba(0, 113, 227, 0.45);
-  color: #FFFFFF;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--portfolio-accent-strong);
+  background: var(--portfolio-accent-strong);
+  box-shadow: 0 4px 16px -2px rgba(245, 158, 11, 0.38);
+  color: var(--portfolio-accent-ink);
 }
 
 .product-btn-primary:hover {
-  border-color: rgba(255, 255, 255, 0.65);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 100%), var(--portfolio-action-hover);
-  box-shadow: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.85), 0 8px 24px rgba(0, 113, 227, 0.6);
+  border-color: var(--portfolio-action-hover);
+  background: var(--portfolio-action-hover);
+  box-shadow: 0 8px 22px -2px rgba(245, 158, 11, 0.48);
 }
 
 .product-btn-secondary {
-  border: 1px solid var(--apple-glass-border);
-  background: var(--apple-glass-bg);
-  backdrop-filter: var(--apple-glass-blur-sm);
-  -webkit-backdrop-filter: var(--apple-glass-blur-sm);
-  box-shadow: var(--apple-glass-highlight), 0 4px 16px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--portfolio-border);
+  background: var(--portfolio-surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
   color: var(--portfolio-text);
 }
 
 .product-btn-secondary:hover {
-  border-color: var(--apple-glass-border);
-  background: var(--apple-glass-bg-hover);
-  box-shadow: var(--apple-glass-highlight), 0 6px 20px rgba(0, 113, 227, 0.25);
+  border-color: var(--portfolio-accent);
+  background: var(--portfolio-chip-bg);
+  box-shadow: var(--portfolio-shadow);
   color: var(--portfolio-accent);
 }
 
@@ -3112,30 +3152,27 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  border: 1px solid var(--apple-glass-border-subtle);
+  border: 1px solid var(--portfolio-chip-border);
   border-radius: 999px;
-  background: var(--apple-glass-bg-subtle);
-  backdrop-filter: var(--apple-glass-blur-sm);
-  -webkit-backdrop-filter: var(--apple-glass-blur-sm);
-  box-shadow: var(--apple-glass-highlight);
+  background: var(--portfolio-chip-bg);
   color: var(--portfolio-text);
-  font: 11px/1.2 var(--portfolio-mono);
+  font: 500 11.5px/1.2 var(--portfolio-mono);
   line-height: 1.2;
   transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
 .skill-tag svg {
   flex: 0 0 auto;
-  color: var(--portfolio-muted);
+  color: var(--portfolio-accent);
   opacity: 1;
   transition: opacity 160ms ease, filter 160ms ease;
 }
 
 .skill-tag:hover {
-  border-color: var(--apple-glass-border);
-  background: var(--apple-glass-bg-hover);
+  border-color: var(--portfolio-accent);
+  background: var(--portfolio-surface);
   color: var(--portfolio-accent);
-  box-shadow: var(--apple-glass-highlight), 0 4px 14px rgba(0, 113, 227, 0.15);
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.18);
   transform: translateY(-1px);
 }
 
@@ -3166,28 +3203,24 @@
   min-width: 0;
   min-height: 158px;
   overflow: hidden;
-  border: 1px solid var(--apple-glass-border);
-  border-radius: var(--portfolio-radius-lg);
-  background: var(--apple-glass-bg);
-  backdrop-filter: var(--apple-glass-blur);
-  -webkit-backdrop-filter: var(--apple-glass-blur);
-  box-shadow: var(--apple-glass-shadow), var(--apple-glass-highlight);
+  border: 1px solid var(--portfolio-border);
+  border-radius: var(--portfolio-radius-md);
+  background: var(--portfolio-surface);
+  box-shadow: var(--portfolio-shadow);
   transform-style: preserve-3d;
   transition: transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1), border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
 .certificate-card:hover {
-  transform: perspective(900px) translateY(-4px) rotateX(1.5deg) rotateY(-1deg);
-  border-color: var(--apple-glass-border);
-  background: var(--apple-glass-bg-hover);
-  box-shadow: var(--apple-glass-shadow-hover), var(--apple-glass-highlight);
+  transform: translateY(-4px);
+  border-color: var(--portfolio-accent);
+  box-shadow: var(--portfolio-shadow-hover);
 }
 
 .certificate-card:nth-child(even):hover {
-  transform: perspective(900px) translateY(-4px) rotateX(1.5deg) rotateY(1deg);
-  border-color: var(--apple-glass-border);
-  background: var(--apple-glass-bg-hover);
-  box-shadow: var(--apple-glass-shadow-hover), var(--apple-glass-highlight);
+  transform: translateY(-4px);
+  border-color: var(--portfolio-accent);
+  box-shadow: var(--portfolio-shadow-hover);
 }
 
 .certificate-card-link,
@@ -3326,13 +3359,19 @@
 
 .contact-details-panel {
   align-self: center;
-  padding: clamp(20px, 3.5vw, 36px);
-  border: 1px solid var(--apple-glass-border);
+  padding: clamp(22px, 3.5vw, 36px);
+  border: 1px solid var(--portfolio-border);
   border-radius: var(--portfolio-radius-lg);
-  background: var(--apple-glass-bg);
-  backdrop-filter: var(--apple-glass-blur);
-  -webkit-backdrop-filter: var(--apple-glass-blur);
-  box-shadow: var(--apple-glass-shadow), var(--apple-glass-highlight);
+  background:
+    linear-gradient(135deg, rgba(245, 158, 11, 0.06) 0%, rgba(217, 119, 6, 0.03) 100%),
+    var(--portfolio-surface);
+  box-shadow: var(--portfolio-shadow);
+}
+
+:root[data-theme="dark"] .contact-details-panel {
+  background:
+    linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(251, 191, 36, 0.04) 100%),
+    var(--portfolio-surface);
 }
 
 .contact-link-list {
@@ -3342,20 +3381,17 @@
 
 .contact-social-link {
   min-height: 52px;
-  padding: 11px 16px;
+  padding: 11px 18px;
   display: flex;
   align-items: center;
   gap: 13px;
-  border: 1px solid var(--apple-glass-border-subtle);
-  border-radius: 12px;
-  background: var(--apple-glass-bg-subtle);
-  backdrop-filter: var(--apple-glass-blur-sm);
-  -webkit-backdrop-filter: var(--apple-glass-blur-sm);
-  box-shadow: var(--apple-glass-highlight);
-  color: var(--portfolio-muted);
+  border: 1px solid var(--portfolio-border);
+  border-radius: 999px;
+  background: var(--portfolio-surface);
+  color: var(--portfolio-text);
   font-size: 13px;
   text-decoration: none;
-  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 
 .contact-detail-copy {
@@ -3366,7 +3402,7 @@
 
 .contact-detail-label {
   color: var(--portfolio-dim);
-  font: 500 11px/1.4 var(--portfolio-mono);
+  font: 500 10.5px/1.3 var(--portfolio-mono);
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
@@ -3376,11 +3412,11 @@
 }
 
 a.contact-social-link:hover {
-  transform: translateX(4px);
-  border-color: var(--apple-glass-border);
-  background: var(--apple-glass-bg-hover);
+  transform: translateY(-2px);
+  border-color: var(--portfolio-accent);
+  background: var(--portfolio-chip-bg);
   color: var(--portfolio-accent);
-  box-shadow: var(--apple-glass-highlight), 0 6px 20px rgba(0, 113, 227, 0.12);
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.18);
 }
 
 .contact-social-arrow {
@@ -3419,9 +3455,9 @@ a.contact-social-link:hover {
 
 .contact-form input:focus,
 .contact-form textarea:focus {
-  border-color: var(--apple-glass-border);
-  background: var(--apple-glass-bg-hover);
-  box-shadow: var(--apple-glass-highlight), 0 0 24px -2px rgba(0, 113, 227, 0.4);
+  border-color: var(--portfolio-accent);
+  background: var(--portfolio-surface);
+  box-shadow: 0 0 0 3px var(--portfolio-focus-wash);
   outline: none;
 }
 
@@ -3482,28 +3518,26 @@ a.contact-social-link:hover {
 .contact-form button {
   min-height: 46px;
   margin-top: 3px;
-  padding: 0 16px;
+  padding: 0 20px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  border: 1px solid var(--portfolio-accent-strong);
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0) 100%), var(--portfolio-accent-strong);
-  box-shadow: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.7), 0 8px 24px -2px rgba(0, 113, 227, 0.45);
-  color: #FFFFFF;
-  font: 550 13px/1 var(--portfolio-font);
+  background: var(--portfolio-accent-strong);
+  box-shadow: 0 4px 16px -2px rgba(245, 158, 11, 0.38);
+  color: var(--portfolio-accent-ink);
+  font: 600 13px/1 var(--portfolio-font);
   cursor: pointer;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, border-color 160ms ease;
 }
 
 .contact-form button:hover {
   transform: translateY(-1px);
-  border-color: rgba(255, 255, 255, 0.65);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 100%), var(--portfolio-action-hover);
-  box-shadow: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.85), 0 12px 32px -2px rgba(0, 113, 227, 0.65);
+  border-color: var(--portfolio-action-hover);
+  background: var(--portfolio-action-hover);
+  box-shadow: 0 8px 22px -2px rgba(245, 158, 11, 0.48);
 }
 
 .contact-form button:disabled {
@@ -3704,12 +3738,8 @@ a.contact-social-link:hover {
 }
 
 @media (max-width: 920px) {
-  .site-header {
-    inset-block-start: 10px;
-  }
-
   .site-nav {
-    border-radius: 20px;
+    min-height: 60px;
   }
 
   .site-nav-links {
@@ -3722,12 +3752,10 @@ a.contact-social-link:hover {
     align-items: stretch;
     flex-direction: column;
     gap: 2px;
-    border: 1px solid var(--apple-glass-border);
+    border: 1px solid var(--portfolio-border);
     border-radius: 20px;
-    background: var(--apple-glass-bg);
-    box-shadow: var(--apple-glass-shadow-hover), var(--apple-glass-highlight);
-    backdrop-filter: var(--apple-glass-blur);
-    -webkit-backdrop-filter: var(--apple-glass-blur);
+    background: var(--portfolio-surface);
+    box-shadow: var(--portfolio-shadow-hover);
     pointer-events: auto;
   }
 
@@ -3778,7 +3806,35 @@ a.contact-social-link:hover {
 
 @media (max-width: 540px) {
   .portfolio-section {
-    padding-block: 76px;
+    padding-block: 64px;
+  }
+
+  .hero-title {
+    font-size: clamp(32px, 8.2vw, 52px);
+    line-height: 1.08;
+  }
+
+  .hero-title-role {
+    font-size: clamp(19px, 5vw, 26px);
+  }
+
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .hero-button {
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 13.5px;
+  }
+
+  .hero-status-pill {
+    font-size: 11px;
+    padding: 6px 12px;
+  }
+
+  .experience-item {
+    padding-left: 42px;
   }
 
   .project-filters,
@@ -3859,10 +3915,14 @@ a.contact-social-link:hover {
     min-height: 0;
   }
 
+  .site-nav-cta {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
   .portfolio-hero {
-    min-height: 100vh;
-    min-height: 100svh;
-    padding: 112px 20px 72px;
+    min-height: auto;
+    padding: 64px 20px 64px;
   }
 
   .hero-content {

@@ -1,8 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDownRight, Mail } from 'lucide-react';
+import { ArrowDownRight, FileText, Mail } from 'lucide-react';
 import { portfolioContent, portfolioData } from '../data/portfolio.js';
 import HeroCircuitCanvas from './HeroCircuitCanvas.jsx';
+
+const heroActionIcons = {
+  projects: ArrowDownRight,
+  resume: FileText,
+  contact: Mail,
+};
 
 export default function Hero() {
   const prefersReducedMotion = Boolean(useReducedMotion());
@@ -111,7 +117,7 @@ export default function Hero() {
 
             <motion.h1 id="hero-title" className="hero-title" variants={itemVariants}>
               {portfolioData.name}
-              <span className="hero-title-role">{portfolioContent.heroLabel}</span>
+              <span className="hero-title-role hero-gradient-text">{portfolioContent.heroLabel}</span>
             </motion.h1>
 
             <motion.p className="hero-tagline" variants={itemVariants}>
@@ -119,14 +125,24 @@ export default function Hero() {
             </motion.p>
 
             <motion.div className="hero-actions" variants={itemVariants}>
-              <a className="hero-button hero-button-primary" href="#projects">
-                View projects
-                <ArrowDownRight size={17} aria-hidden="true" />
-              </a>
-              <a className="hero-button hero-button-ghost" href="#contact">
-                Contact me
-                <Mail size={16} aria-hidden="true" />
-              </a>
+              {portfolioContent.heroActions.map(({ label, href, icon }, index) => {
+                const Icon = heroActionIcons[icon] || ArrowDownRight;
+                const isExternal = href.startsWith('https://');
+                const variantClass = index === 0 ? 'hero-button-primary' : 'hero-button-ghost';
+
+                return (
+                  <a
+                    key={label}
+                    className={`hero-button ${variantClass}`}
+                    href={href}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                  >
+                    {label}
+                    <Icon size={16} aria-hidden="true" />
+                  </a>
+                );
+              })}
             </motion.div>
           </motion.div>
         </div>

@@ -110,9 +110,10 @@ export default function HeroCircuitCanvas({ reducedMotion = false }) {
     const frameInterval = 1000 / 60;
 
     const drawStaticTraces = () => {
+      const isDark = document.documentElement.dataset.theme === 'dark';
       ctx.clearRect(0, 0, width, height);
       ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(120, 160, 255, 0.15)';
+      ctx.strokeStyle = isDark ? 'rgba(129, 140, 248, 0.16)' : 'rgba(79, 70, 229, 0.14)';
 
       for (const trace of traces) {
         ctx.beginPath();
@@ -123,7 +124,7 @@ export default function HeroCircuitCanvas({ reducedMotion = false }) {
         ctx.stroke();
 
         // Small node dots at trace endpoints & junctions
-        ctx.fillStyle = 'rgba(120, 160, 255, 0.28)';
+        ctx.fillStyle = isDark ? 'rgba(129, 140, 248, 0.28)' : 'rgba(79, 70, 229, 0.24)';
         const start = trace.points[0];
         const end = trace.points[trace.points.length - 1];
         for (const node of [start, end]) {
@@ -151,22 +152,23 @@ export default function HeroCircuitCanvas({ reducedMotion = false }) {
 
       drawStaticTraces();
 
+      const isDark = document.documentElement.dataset.theme === 'dark';
       // Travelling light pulses along traces
       for (const trace of traces) {
         const dist = ((elapsed * trace.speed) + trace.phase * trace.totalLength) % trace.totalLength;
         const head = getPointOnTrace(trace, dist);
 
         const glow = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 9);
-        glow.addColorStop(0, 'rgba(148, 194, 255, 0.85)');
-        glow.addColorStop(0.35, 'rgba(80, 140, 255, 0.35)');
-        glow.addColorStop(1, 'rgba(80, 140, 255, 0)');
+        glow.addColorStop(0, isDark ? 'rgba(165, 180, 252, 0.85)' : 'rgba(79, 70, 229, 0.55)');
+        glow.addColorStop(0.35, isDark ? 'rgba(129, 140, 248, 0.35)' : 'rgba(79, 70, 229, 0.22)');
+        glow.addColorStop(1, isDark ? 'rgba(129, 140, 248, 0)' : 'rgba(79, 70, 229, 0)');
 
         ctx.fillStyle = glow;
         ctx.beginPath();
         ctx.arc(head.x, head.y, 9, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = 'rgba(225, 240, 255, 0.92)';
+        ctx.fillStyle = isDark ? 'rgba(224, 231, 255, 0.92)' : 'rgba(79, 70, 229, 0.88)';
         ctx.beginPath();
         ctx.arc(head.x, head.y, 1.8, 0, Math.PI * 2);
         ctx.fill();

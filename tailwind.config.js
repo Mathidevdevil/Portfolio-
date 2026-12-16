@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: ['selector', '[data-theme="dark"]'],
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -8,6 +9,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       colors: {
         action: {
@@ -24,6 +26,7 @@ export default {
           text: 'var(--portfolio-text)',
           muted: 'var(--portfolio-muted)',
           dim: 'var(--portfolio-dim)',
+          accent: 'var(--portfolio-accent)',
           focus: 'var(--portfolio-focus-ring)',
         },
       }

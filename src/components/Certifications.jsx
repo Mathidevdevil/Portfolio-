@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Award } from 'lucide-react';
 import { certificates, portfolioContent } from '../data/portfolio.js';
+import CertificationsDeckSection from './CertificationsDeckSection';
 
 export default function Certifications() {
   const prefersReducedMotion = useReducedMotion();
@@ -23,7 +24,14 @@ export default function Certifications() {
         >
           {portfolioContent.sectionTitles.certifications}
         </motion.h2>
-
+      </div>
+      <div
+        className="overflow-x-clip border-y border-[#1E1E22]"
+        style={{ margin: '0 calc(var(--portfolio-gutter) * -1) 48px' }}
+      >
+        <CertificationsDeckSection id="certifications-deck" withTopDivider={false} />
+      </div>
+      <div className="certifications-content">
         <div className="certifications-grid">
           {certificates.map((certificate, index) => {
             const isAvailable = Boolean(certificate.link);

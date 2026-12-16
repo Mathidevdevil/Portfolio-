@@ -17,7 +17,7 @@ export default function Navbar() {
     document.documentElement.dataset.theme = theme;
     window.localStorage.setItem('portfolio-theme', theme);
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = theme === 'dark' ? '#0c0e13' : '#FFFFFF';
+    if (themeColor) themeColor.content = theme === 'dark' ? '#0A0A0C' : '#FAF9F6';
   }, [theme]);
 
   useEffect(() => {
@@ -117,6 +117,9 @@ export default function Navbar() {
           </div>
 
           <div className="site-nav-actions">
+            <a className="site-nav-cta" href="#contact" onClick={closeMenu}>
+              Get in touch
+            </a>
             <button
               className="theme-toggle"
               type="button"
