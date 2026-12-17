@@ -63,10 +63,10 @@ const CERTIFICATION_CARDS = [
       },
     ],
     techStack: ['Verilog', 'SystemVerilog', 'UVM', 'Yosys'],
-    title: 'VLSI & RTL Verification',
-    bottomTitle: 'VLSI & RTL Verification',
+    title: 'VLSI ',
+    bottomTitle: 'Digital Electroincs & VLSI Core logics',
     subtitle: 'Digital Design & Open-Source EDA',
-    status: 'VERIFIED CREDENTIAL',
+    status: 'Self Learning',
     isEmeraldStatus: false,
   },
   {
@@ -88,7 +88,7 @@ const CERTIFICATION_CARDS = [
     title: 'C++ & Linux Systems',
     bottomTitle: 'C++ & Linux Systems',
     subtitle: 'Core Software & EDA Tooling',
-    status: 'VERIFIED CREDENTIAL',
+    status: 'Self Learning',
     isEmeraldStatus: false,
   },
 ];
