@@ -150,17 +150,22 @@ function PillarCard3D({ label, details, isCompact, prefersReducedMotion, isDark 
     });
   };
 
-  const borderColor = isActive ? '#F59E0B' : isDark ? '#27272A' : '#E5E5E7';
+  const bezelBackground = isActive
+    ? 'linear-gradient(145deg, #F3C46C 0%, #D99B38 45%, #8F611B 100%)'
+    : isDark
+      ? 'linear-gradient(145deg, #323236 0%, #222226 55%, #161619 100%)'
+      : 'linear-gradient(145deg, #52525B 0%, #3F3F46 55%, #27272A 100%)';
+
   const boxShadow = isActive
     ? isDark
-      ? '0 10px 28px -8px rgba(245, 158, 11, 0.24)'
-      : '0 10px 28px -8px rgba(217, 119, 6, 0.22)'
+      ? '-1px 1px 0 #B67D24, -2px 2px 0 #A26D1C, -3px 3px 0 #8E5D15, -4px 4px 0 #7A4E0F, 0 18px 34px rgba(0, 0, 0, 0.8), 0 0 28px rgba(217, 155, 56, 0.24)'
+      : '-1px 1px 0 #B67D24, -2px 2px 0 #A26D1C, -3px 3px 0 #8E5D15, -4px 4px 0 #7A4E0F, 0 16px 30px rgba(17, 17, 17, 0.25), 0 0 22px rgba(217, 155, 56, 0.22)'
     : isDark
-      ? '0 4px 16px rgba(0, 0, 0, 0.35)'
-      : '0 2px 10px rgba(17, 17, 17, 0.04)';
+      ? '-1px 1px 0 #1E1E21, -2px 2px 0 #19191C, -3px 3px 0 #141417, 0 12px 24px rgba(0, 0, 0, 0.65)'
+      : '-1px 1px 0 #2E2E32, -2px 2px 0 #252529, -3px 3px 0 #1D1D20, 0 10px 22px rgba(17, 17, 17, 0.16)';
 
   return (
-    <div style={{ perspective: '900px' }}>
+    <div style={{ perspective: '1100px' }}>
       <motion.div
         onMouseEnter={() => !isCompact && setIsActive(true)}
         onMouseLeave={() => !isCompact && setIsActive(false)}
@@ -175,30 +180,53 @@ function PillarCard3D({ label, details, isCompact, prefersReducedMotion, isDark 
             ? {}
             : isActive
               ? isCompact
-                ? { z: 16, scale: 1.015 }
-                : { rotateX: 4, rotateY: -4, z: 16 }
-              : { rotateX: 0, rotateY: 0, z: 0, scale: 1 }
+                ? { rotateY: 4, z: 18, scale: 1.015 }
+                : { rotateX: 3, rotateY: 8, z: 24, y: -3 }
+              : isCompact
+                ? { rotateY: 2, z: 0, scale: 1, y: 0 }
+                : { rotateX: 1, rotateY: 5, z: 0, scale: 1, y: 0 }
         }
-        transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+        transition={{ type: 'spring', stiffness: 250, damping: 22 }}
         style={{
-          transformStyle: 'preserve-3d',
-          borderColor,
+          padding: '5px',
+          borderRadius: '14px',
+          background: bezelBackground,
           boxShadow,
+          transformOrigin: 'left center',
+          transformStyle: 'preserve-3d',
         }}
-        className="relative rounded-xl border border-l-[3px] border-l-[#D97706] bg-white px-4 py-3.5 text-[14px] leading-[1.6] text-[#52525B] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] dark:border-l-[#F59E0B] dark:bg-[#131316] dark:text-[#D4D4D8]"
+        className="relative cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D99B38]"
       >
-        {/* Cursor-following warm radial glow (clipped cleanly in an inner layer so outer preserve-3d stays intact) */}
+        {/* Inner Recessed Dark Hardware Screen */}
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden rounded-[11px] transition-opacity duration-200"
+          className="relative overflow-hidden px-4 py-3.5 text-[14px] leading-[1.6]"
           style={{
-            opacity: isActive ? 1 : 0,
-            background: `radial-gradient(240px circle at ${cursorGlow.x}% ${cursorGlow.y}%, rgba(245, 158, 11, ${isDark ? 0.14 : 0.12}), transparent 70%)`,
+            borderRadius: '9px',
+            background: isActive ? '#0F0F12' : '#111114',
+            border: '1px solid #1A1A1E',
+            borderLeft: isActive ? '3px solid #D99B38' : '3px solid #3A3A3E',
+            color: isActive ? '#E4E4E7' : '#A1A1AA',
           }}
-        />
-        <p className="relative z-10 m-0" style={{ transform: prefersReducedMotion ? 'none' : 'translateZ(10px)' }}>
-          <strong className="font-semibold text-[#111111] dark:text-[#FAFAFA]">{label}:</strong> {details}
-        </p>
+        >
+          {/* Cursor-following warm radial glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 transition-opacity duration-200"
+            style={{
+              opacity: isActive ? 1 : 0,
+              background: `radial-gradient(240px circle at ${cursorGlow.x}% ${cursorGlow.y}%, rgba(217, 155, 56, 0.16), transparent 70%)`,
+            }}
+          />
+          <p className="relative z-10 m-0" style={{ transform: prefersReducedMotion ? 'none' : 'translateZ(10px)' }}>
+            <strong
+              className="font-semibold"
+              style={{ color: isActive ? '#F3C46C' : '#FAFAFA' }}
+            >
+              {label}:
+            </strong>{' '}
+            {details}
+          </p>
+        </div>
       </motion.div>
     </div>
   );
@@ -213,39 +241,37 @@ function EducationStackCard3D({
   prefersReducedMotion,
   isDark,
   onActivate,
-  onDeactivate,
 }) {
-  const restingRotateY = isCompact ? -5 : -14;
-  const restingRotateX = isCompact ? 2 : 4;
+  const restingRotateY = isCompact ? -6 : -16;
+  const restingRotateX = isCompact ? 2 : 3;
 
   const animateState = prefersReducedMotion
     ? {}
     : isActive
       ? isCompact
-        ? { rotateY: -2, rotateX: 1, z: 24, scale: 1.02 }
-        : { rotateY: -3, rotateX: 1, z: 36, scale: 1.03 }
-      : { rotateY: restingRotateY, rotateX: restingRotateX, z: 0, scale: 1 };
+        ? { rotateY: -6, rotateX: 2, z: 24, y: -4 }
+        : { rotateY: -16, rotateX: 3, z: 38, y: -6 }
+      : { rotateY: restingRotateY, rotateX: restingRotateX, z: 0, y: 0 };
 
-  const border = isActive
-    ? '1.5px solid #F59E0B'
+  const bezelBackground = isActive
+    ? 'linear-gradient(145deg, #F3C46C 0%, #D99B38 45%, #8F611B 100%)'
     : isDark
-      ? '1px solid #27272A'
-      : '1px solid #E5E5E7';
+      ? 'linear-gradient(145deg, #323236 0%, #222226 55%, #161619 100%)'
+      : 'linear-gradient(145deg, #52525B 0%, #3F3F46 55%, #27272A 100%)';
+
   const boxShadow = isActive
     ? isDark
-      ? '0 12px 32px rgba(245, 158, 11, 0.22), 0 18px 36px -10px rgba(0, 0, 0, 0.8)'
-      : '0 12px 32px rgba(217, 119, 6, 0.22), 0 16px 32px -12px rgba(17, 17, 17, 0.14)'
+      ? '1px 1px 0 #B67D24, 2px 2px 0 #A26D1C, 3px 3px 0 #8E5D15, 4px 4px 0 #7A4E0F, 5px 5px 0 #66400A, 0 22px 44px rgba(0, 0, 0, 0.85), 0 0 32px rgba(217, 155, 56, 0.28)'
+      : '1px 1px 0 #B67D24, 2px 2px 0 #A26D1C, 3px 3px 0 #8E5D15, 4px 4px 0 #7A4E0F, 5px 5px 0 #66400A, 0 20px 36px rgba(17, 17, 17, 0.30), 0 0 24px rgba(217, 155, 56, 0.24)'
     : isDark
-      ? '0 14px 28px -12px rgba(0, 0, 0, 0.72)'
-      : '0 10px 24px -12px rgba(17, 17, 17, 0.12)';
+      ? '1px 1px 0 #1E1E21, 2px 2px 0 #19191C, 3px 3px 0 #141417, 4px 4px 0 #0F0F12, 0 16px 32px rgba(0, 0, 0, 0.72)'
+      : '1px 1px 0 #2E2E32, 2px 2px 0 #252529, 3px 3px 0 #1D1D20, 4px 4px 0 #141417, 0 14px 26px rgba(17, 17, 17, 0.22)';
 
   return (
     <motion.article
       onMouseEnter={!isCompact ? onActivate : undefined}
-      onMouseLeave={!isCompact ? onDeactivate : undefined}
-      onClick={() => (isCompact ? (isActive ? onDeactivate() : onActivate()) : onActivate())}
+      onClick={onActivate}
       onFocus={onActivate}
-      onBlur={onDeactivate}
       tabIndex={0}
       role="button"
       aria-pressed={isActive}
@@ -253,80 +279,105 @@ function EducationStackCard3D({
       animate={animateState}
       transition={{ type: 'spring', stiffness: 240, damping: 22 }}
       style={{
-        transformStyle: 'preserve-3d',
-        zIndex: isActive ? 30 : 10 + index,
-        border,
+        padding: '6px',
+        borderRadius: '15px',
+        background: bezelBackground,
         boxShadow,
+        transformOrigin: isCompact ? 'center center' : 'right center',
+        transformStyle: 'preserve-3d',
+        zIndex: isActive ? 35 : 10 + index,
       }}
-      className={`relative cursor-pointer rounded-2xl bg-white p-4 transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] dark:bg-[#131316] ${
-        index > 0 ? 'mt-3 md:mt-0 min-[960px]:-mt-4' : ''
+      className={`relative cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D99B38] ${
+        index > 0 ? 'mt-3 md:mt-0 min-[960px]:-mt-3' : ''
       }`}
     >
-      {/* Campus background photo with theme-adaptive frosted gradient overlay (clipped in inner layer to preserve 3D) */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[15px]">
-        <img
-          src={imageSrc}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          className={`h-full w-full object-cover transition-all duration-300 ${
-            isActive
-              ? 'scale-105 opacity-35 dark:opacity-50 dark:brightness-110'
-              : 'opacity-15 dark:opacity-25 dark:brightness-75'
-          }`}
-        />
-        <div
-          aria-hidden="true"
-          className={`absolute inset-0 transition-opacity duration-300 ${
-            isActive
-              ? 'bg-gradient-to-br from-white/85 via-white/90 to-[#FAF9F6]/92 dark:from-[#0B0B0D]/80 dark:via-[#131316]/85 dark:to-[#0B0B0D]/90'
-              : 'bg-gradient-to-br from-white/92 via-white/94 to-[#FAF9F6]/96 dark:from-[#0B0B0D]/90 dark:via-[#131316]/92 dark:to-[#0B0B0D]/95'
-          }`}
-        />
-      </div>
-
-      <div className="relative z-10">
-        <div className="flex items-center justify-between gap-2">
-          <div
-            className={`flex h-8 w-8 items-center justify-center rounded-lg border transition-colors duration-300 ${
-              isActive
-                ? 'border-[#F59E0B]/60 bg-[#FEF3C7] text-[#B45309] dark:bg-[#F59E0B]/15 dark:text-[#F59E0B]'
-                : 'border-[#E5E5E7] bg-[#FAF9F6] text-[#B45309] dark:border-[#27272A] dark:bg-[#18181B]/90 dark:text-[#F59E0B]'
-            }`}
+      {/* Inner Recessed Dark Hardware Screen */}
+      <div
+        className="relative overflow-hidden p-4"
+        style={{
+          borderRadius: '9px',
+          background: isActive ? '#0F0F12' : '#111114',
+          border: '1px solid #1A1A1E',
+          opacity: isActive ? 1 : 0.78,
+        }}
+      >
+        {/* Campus background photo with obsidian gradient overlay */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <img
+            src={imageSrc}
+            alt=""
             aria-hidden="true"
-          >
-            <GraduationCap size={16} />
-          </div>
-
-          {education.period && (
-            <span className="rounded-full border border-[#E5E5E7] bg-[#FAF9F6]/90 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[#52525B] dark:border-[#27272A] dark:bg-[#0B0B0D]/80 dark:text-[#D4D4D8]">
-              {education.period}
-            </span>
-          )}
-          {education.result && (
-            <span className="rounded-full border border-[#F59E0B]/40 bg-[#FEF3C7]/80 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#B45309] dark:bg-[#F59E0B]/15 dark:text-[#F59E0B]">
-              {education.result}
-            </span>
-          )}
+            loading="lazy"
+            className={`h-full w-full object-cover transition-all duration-300 ${
+              isActive ? 'scale-105 opacity-45 brightness-110' : 'opacity-20 brightness-75'
+            }`}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              background: isActive
+                ? 'linear-gradient(135deg, rgba(11,11,13,0.82) 0%, rgba(17,17,20,0.86) 55%, rgba(11,11,13,0.92) 100%)'
+                : 'linear-gradient(135deg, rgba(11,11,13,0.90) 0%, rgba(17,17,20,0.94) 100%)',
+            }}
+          />
         </div>
 
-        <h3
-          className={`mt-3 font-sans text-[16px] font-semibold tracking-[-0.02em] transition-colors duration-300 ${
-            isActive
-              ? 'text-[#B45309] dark:text-[#F59E0B]'
-              : 'text-[#111111] dark:text-[#FAFAFA]'
-          }`}
-        >
-          {education.title}
-        </h3>
-        <p className="mt-1 text-[13px] leading-[1.45] text-[#3F3F46] dark:text-[#D4D4D8]">
-          {education.institution}
-        </p>
-        {education.university && (
-          <p className="mt-1 font-mono text-[10.5px] tracking-[0.03em] text-[#666666] dark:text-[#8E8E93]">
-            {education.university}
+        <div className="relative z-10">
+          <div className="flex items-center justify-between gap-2">
+            <div
+              className="flex h-8 w-8 items-center justify-center rounded-lg border transition-colors duration-300"
+              style={{
+                borderColor: isActive ? 'rgba(217, 155, 56, 0.55)' : '#27272A',
+                background: isActive ? 'rgba(217, 155, 56, 0.14)' : 'rgba(24, 24, 27, 0.9)',
+                color: isActive ? '#F3C46C' : '#A1A1AA',
+              }}
+              aria-hidden="true"
+            >
+              <GraduationCap size={16} />
+            </div>
+
+            {education.period && (
+              <span
+                className="rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em]"
+                style={{
+                  borderColor: isActive ? 'rgba(217, 155, 56, 0.35)' : '#27272A',
+                  background: 'rgba(11, 11, 13, 0.85)',
+                  color: isActive ? '#E4E4E7' : '#A1A1AA',
+                }}
+              >
+                {education.period}
+              </span>
+            )}
+            {education.result && (
+              <span
+                className="rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em]"
+                style={{
+                  borderColor: 'rgba(217, 155, 56, 0.45)',
+                  background: 'rgba(217, 155, 56, 0.14)',
+                  color: '#F3C46C',
+                }}
+              >
+                {education.result}
+              </span>
+            )}
+          </div>
+
+          <h3
+            className="mt-3 font-sans text-[16px] font-semibold tracking-[-0.02em] transition-colors duration-300"
+            style={{ color: isActive ? '#F3C46C' : '#FAFAFA' }}
+          >
+            {education.title}
+          </h3>
+          <p className="mt-1 text-[13px] leading-[1.45] text-[#D4D4D8]">
+            {education.institution}
           </p>
-        )}
+          {education.university && (
+            <p className="mt-1 font-mono text-[10.5px] tracking-[0.03em] text-[#8E8E93]">
+              {education.university}
+            </p>
+          )}
+        </div>
       </div>
     </motion.article>
   );
@@ -336,7 +387,7 @@ export default function About() {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const isCompact = useIsCompactViewport(900);
   const isDark = useDarkMode();
-  const [activeEduIndex, setActiveEduIndex] = useState(null);
+  const [activeEduIndex, setActiveEduIndex] = useState(0);
 
   const springReveal = (delay = 0) => ({
     initial: { opacity: 0, y: prefersReducedMotion ? 0 : 28 },
@@ -439,9 +490,6 @@ export default function About() {
                 prefersReducedMotion={prefersReducedMotion}
                 isDark={isDark}
                 onActivate={() => setActiveEduIndex(index)}
-                onDeactivate={() =>
-                  setActiveEduIndex((prev) => (prev === index ? null : prev))
-                }
               />
             ))}
           </div>

@@ -6,32 +6,30 @@ const EDUCATION_CARDS = [
     id: 'gce-erode',
     windowHeader: 'gce-erode · anna-university',
     pill: 'B.E. DEGREE',
-    rows: [
-      { label: 'DEGREE', value: 'B.E. Electronics & Communication Engineering' },
-      { label: 'INSTITUTION', value: 'Government College of Engineering, Erode (Anna University)' },
-      { label: 'PERFORMANCE', value: 'CGPA: 7.56 · Graduated May 2025' },
-    ],
-    techStack: null,
-    title: 'B.E. Electronics & Communication',
-    bottomTitle: 'B.E. Electronics & Communication',
+    eyebrow: 'DEGREE · ANNA UNIVERSITY',
+    headline: 'B.E. Electronics & Communication',
+    description:
+      'Government College of Engineering, Erode. Strong grounding in digital electronics, VLSI concepts, and C++/Python.',
+    tags: ['CGPA: 7.56', 'May 2025', 'ECE'],
+    title: 'B.E. Electronics & Comm.',
+    bottomTitle: 'B.E. Electronics & Comm.',
     subtitle: 'GCE Erode · Anna University',
     status: 'MAY 2025 · CGPA 7.56',
-    isEmeraldStatus: false,
+    isEmeraldStatus: true,
   },
   {
     id: 'kavery-poly',
     windowHeader: 'kavery-poly · ece-diploma',
     pill: 'DIPLOMA',
-    rows: [
-      { label: 'PROGRAM', value: '3-Year Diploma in Electronics & Communication Engineering' },
-      { label: 'INSTITUTION', value: 'The Kavery Polytechnic College, Salem, India' },
-      { label: 'PERFORMANCE', value: 'Aggregate Score: 87% · Digital & Analog Electronics' },
-    ],
-    techStack: null,
-    title: 'Diploma in ECE (87%)',
-    bottomTitle: 'Diploma in ECE (87%)',
+    eyebrow: 'PROGRAM · 3-YEAR DIPLOMA',
+    headline: 'Diploma in Electronics & Comm.',
+    description:
+      'The Kavery Polytechnic College, Salem. Graduated with Distinction building core analog and digital hardware foundations.',
+    tags: ['Score: 87%', 'Distinction', 'Salem'],
+    title: 'Diploma in ECE',
+    bottomTitle: 'Diploma in ECE',
     subtitle: 'The Kavery Polytechnic, Salem',
-    status: 'JUN 2018 – MAY 2021',
+    status: 'JUN 2018 – MAY 2021 · 87%',
     isEmeraldStatus: false,
   },
 ];
@@ -40,8 +38,9 @@ export default function EducationDeckSection({ id = 'education', withTopDivider 
   return (
     <PerspectiveGlassDeck
       id={id}
-      eyebrow="05 · EDUCATION"
-      heading="Academic qualifications."
+      variant="bezel"
+      eyebrow="EDUCATION"
+      heading="Academic Background."
       cards={EDUCATION_CARDS}
       withTopDivider={withTopDivider}
     />

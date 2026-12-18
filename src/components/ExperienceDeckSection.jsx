@@ -6,15 +6,11 @@ const EXPERIENCE_CARDS = [
     id: 'besant-intern',
     windowHeader: 'besant-tech · agile-sprints',
     pill: 'INTERNSHIP',
-    rows: [
-      { label: 'ROLE', value: 'Full Stack Developer Intern · Bengaluru, India' },
-      {
-        label: 'DELIVERABLES',
-        value:
-          'Developed & debugged CRUD REST APIs with Java and MySQL; shipped 3 web applications in Agile sprint cycles.',
-      },
-    ],
-    techStack: ['Java', 'MySQL', 'REST API', 'Agile'],
+    eyebrow: 'ROLE · BENGALURU, INDIA',
+    headline: 'Full Stack Developer Intern',
+    description:
+      'Developed and debugged CRUD REST APIs with Java and MySQL; delivered three web applications in Agile sprint cycles.',
+    tags: ['Java', 'MySQL', 'REST APIs', 'Agile'],
     title: 'Full Stack Developer Intern',
     bottomTitle: 'Full Stack Developer Intern',
     subtitle: 'Besant Technologies, Bengaluru',
@@ -25,15 +21,11 @@ const EXPERIENCE_CARDS = [
     id: 'tvs-trainee',
     windowHeader: 'tvs-training · ml-pipelines',
     pill: 'TRAINEE',
-    rows: [
-      { label: 'ROLE', value: 'Machine Learning Trainee · Chennai, India' },
-      {
-        label: 'WORKFLOW',
-        value:
-          'Applied supervised regression and classification algorithms on structured engineering datasets.',
-      },
-    ],
-    techStack: ['Python', 'NumPy', 'Pandas', 'scikit-learn'],
+    eyebrow: 'ROLE · CHENNAI, INDIA',
+    headline: 'Machine Learning Trainee',
+    description:
+      'Applied supervised regression and classification algorithms using Python, NumPy, Pandas, and scikit-learn.',
+    tags: ['Python', 'NumPy', 'Pandas', 'scikit-learn'],
     title: 'Machine Learning Trainee',
     bottomTitle: 'Machine Learning Trainee',
     subtitle: 'TVS Training & Services, Chennai',
@@ -46,8 +38,9 @@ export default function ExperienceDeckSection({ id = 'experience', withTopDivide
   return (
     <PerspectiveGlassDeck
       id={id}
-      eyebrow="04 · EXPERIENCE"
-      heading="Industry & engineering roles."
+      variant="bezel"
+      eyebrow="EXPERIENCE"
+      heading="Engineering Roles & Internships."
       cards={EXPERIENCE_CARDS}
       withTopDivider={withTopDivider}
     />
