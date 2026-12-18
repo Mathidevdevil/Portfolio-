@@ -68,7 +68,7 @@ function BezelTabletCard({
       }}
       className={`relative flex shrink-0 cursor-pointer flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D99B38] ${
         isMobile
-          ? 'min-h-[268px] w-[84vw] max-w-[350px] snap-center'
+          ? 'min-h-[246px] sm:min-h-[268px] w-[82vw] max-w-[335px] snap-center'
           : `${cardHeightClass} ${cardSizeClass} ${index > 0 ? overlapClass : ''}`
       }`}
     >
@@ -85,7 +85,7 @@ function BezelTabletCard({
       >
         {/* Top Browser/Window Chrome */}
         <div
-          className="grid shrink-0 grid-cols-[auto_1fr_auto] items-center gap-2 px-3.5"
+          className="grid shrink-0 grid-cols-[auto_1fr_auto] items-center gap-2 px-3 sm:px-3.5"
           style={{
             height: '36px',
             background: '#18181B',
@@ -99,17 +99,17 @@ function BezelTabletCard({
           </div>
 
           <span
-            className="truncate text-center font-mono text-[11px] tracking-[0.02em]"
+            className="truncate text-center font-mono text-[10px] sm:text-[11px] tracking-[0.02em]"
             style={{ color: isActive ? '#E4E4E7' : '#A1A1AA' }}
           >
             {card.windowHeader}
           </span>
 
           <span
-            className="rounded-full font-mono text-[10px] font-medium uppercase tracking-[0.06em]"
+            className="rounded-full font-mono text-[9.5px] sm:text-[10px] font-medium uppercase tracking-[0.06em]"
             style={{
               border: '1px solid #3F3F46',
-              padding: '2px 8px',
+              padding: '2px 7px',
               color: '#A1A1AA',
             }}
           >
@@ -118,18 +118,18 @@ function BezelTabletCard({
         </div>
 
         {/* Inner Screen Content */}
-        <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+        <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-5">
           <div>
             <p
-              className="font-mono text-[10px] font-medium uppercase tracking-[0.12em]"
+              className="font-mono text-[9.5px] sm:text-[10px] font-medium uppercase tracking-[0.12em]"
               style={{ color: isActive ? '#D99B38' : '#71717A' }}
             >
               {card.eyebrow}
             </p>
-            <h3 className="mt-1.5 font-sans text-[17px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#FAFAFA] xl:text-[18.5px]">
+            <h3 className="mt-1.5 font-sans text-[15.5px] sm:text-[17px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#FAFAFA] xl:text-[18.5px]">
               {card.headline}
             </h3>
-            <p className="mt-2 text-[12.5px] leading-[1.5] text-[#A1A1AA] xl:text-[13px]">
+            <p className="mt-2 text-[12px] sm:text-[12.5px] leading-[1.5] text-[#A1A1AA] xl:text-[13px]">
               {card.description}
             </p>
           </div>
@@ -421,7 +421,7 @@ export default function PerspectiveGlassDeck({
     <section
       id={id}
       aria-labelledby={`${id}-deck-heading`}
-      className={`w-full overflow-hidden bg-[#FAF9F6] px-5 py-16 text-[#111111] transition-colors duration-200 dark:bg-[#0B0B0D] dark:text-[#FAFAFA] sm:px-8 min-[900px]:py-24 ${
+      className={`w-full overflow-hidden bg-[#FAF9F6] px-4 py-12 text-[#111111] transition-colors duration-200 dark:bg-[#0B0B0D] dark:text-[#FAFAFA] sm:px-8 sm:py-16 min-[900px]:py-24 ${
         withTopDivider
           ? isBezel
             ? 'border-t border-[#E5E5E7] dark:border-[#1C1C1F]'
@@ -570,10 +570,9 @@ export default function PerspectiveGlassDeck({
         <div className="min-[900px]:hidden">
           <div
             ref={mobileCarouselRef}
-            className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-7 py-6 sm:-mx-8 sm:px-10"
+            className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 py-5 sm:-mx-8 sm:gap-5 sm:px-10 sm:py-6"
             style={{
               perspective: '1200px',
-              scrollbarWidth: 'none',
             }}
           >
             {cards.map((card, idx) => (
@@ -618,7 +617,7 @@ export default function PerspectiveGlassDeck({
           </div>
 
           {/* Flat 2D Bottom Index Columns for Mobile */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
             {cards.map((card, idx) => {
               const isActive = activeIndex === idx;
               return (

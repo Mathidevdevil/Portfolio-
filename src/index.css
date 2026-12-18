@@ -3803,9 +3803,16 @@ a.contact-social-link:hover {
   }
 }
 
+@media (max-width: 767px) {
+  .portfolio-hero {
+    padding-top: 14px;
+    padding-bottom: 36px;
+  }
+}
+
 @media (max-width: 540px) {
   .portfolio-section {
-    padding-block: 64px;
+    padding-block: 52px;
   }
 
   .hero-title {
@@ -3921,7 +3928,7 @@ a.contact-social-link:hover {
 
   .portfolio-hero {
     min-height: auto;
-    padding: 64px 20px 64px;
+    padding: 12px 16px 32px;
   }
 
   .hero-content {
@@ -3929,31 +3936,41 @@ a.contact-social-link:hover {
   }
 
   .hero-title {
-    font-size: clamp(36px, 10.5vw, 54px);
+    font-size: clamp(32px, 8.8vw, 48px);
     letter-spacing: -0.045em;
   }
 
   .hero-title-role {
-    font-size: clamp(17px, 4.8vw, 22px);
+    font-size: clamp(17px, 4.6vw, 22px);
   }
 
   .hero-tagline {
     max-width: 340px;
-    margin: 18px auto 0;
-    font-size: 16px;
+    margin: 14px auto 0;
+    font-size: 15px;
+    line-height: 1.58;
   }
 
   .hero-actions {
-    margin-top: 26px;
-    gap: 10px;
+    margin-top: 22px;
+    gap: 8px;
     justify-content: center;
   }
 
   .hero-button {
-    min-height: 46px;
-    padding-inline: 16px;
+    min-height: 42px;
+    padding-inline: 15px;
     font-size: 13px;
   }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

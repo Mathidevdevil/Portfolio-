@@ -7,7 +7,7 @@ const CHIP_LAYERS = [
   { id: 'feol', index: 1, label: 'Transistor Matrix / FEOL' },
   { id: 'm1-m3', index: 2, label: 'Metal Interconnects M1–M3' },
   { id: 'm4-m5', index: 3, label: 'Global Routing M4–M5' },
-  { id: 'passivation', index: 4, label: 'Passivation & Bumping (AI + VLSI)' },
+  { id: 'passivation', index: 4, label: 'Passivation & Bumping (AI CHIP)' },
 ];
 
 const CORNER_VIAS = [
@@ -304,7 +304,7 @@ function LayerArtwork({ id, isExploded, isSelected, prefersReducedMotion }) {
           strokeWidth="1.7"
         />
 
-        {/* Animated light pulses converging into center AI + VLSI core */}
+        {/* Animated light pulses converging into center AI CHIP core */}
         {globalPaths.map((d, i) => (
           <path
             key={i}
@@ -338,7 +338,7 @@ function LayerArtwork({ id, isExploded, isSelected, prefersReducedMotion }) {
     );
   }
 
-  // Layer 5: Top Passivation & Bumping ("AI + VLSI")
+  // Layer 5: Top Passivation & Bumping ("AI CHIP")
   const radialFans = [
     'M 46 22 L 88 94',
     'M 96 22 L 116 94',
@@ -388,7 +388,7 @@ function LayerArtwork({ id, isExploded, isSelected, prefersReducedMotion }) {
         strokeWidth="1.2"
       />
 
-      {/* Fine radial copper/gold redistribution traces fanning inward toward AI + VLSI core */}
+      {/* Fine radial copper/gold redistribution traces fanning inward toward AI CHIP core */}
       <g stroke="rgba(245, 158, 11, 0.34)" strokeWidth="0.95" fill="none">
         {radialFans.map((d, i) => (
           <path key={i} d={d} />
@@ -448,19 +448,19 @@ function LayerArtwork({ id, isExploded, isSelected, prefersReducedMotion }) {
         </React.Fragment>
       ))}
 
-      {/* Crisp centered gold laser-etched "AI + VLSI" typography */}
+      {/* Crisp centered gold laser-etched "AI CHIP" typography */}
       <text
         x="145"
         y="152"
         textAnchor="middle"
         fill="#F5C26B"
-        fontSize="20"
+        fontSize="21"
         fontWeight="700"
         fontFamily="JetBrains Mono, monospace"
-        letterSpacing="3.6"
+        letterSpacing="4"
         filter="url(#ai-vlsi-glow)"
       >
-        AI + VLSI
+        AI CHIP
       </text>
     </svg>
   );
@@ -471,6 +471,17 @@ export default function HeroChipAssembly() {
   const isDark = useDarkMode();
   const [isAssemblyHovered, setIsAssemblyHovered] = useState(false);
   const [hoveredLayer, setHoveredLayer] = useState(null);
+  const [isMobileViewport, setIsMobileViewport] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 767px)').matches : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const syncViewport = (event) => setIsMobileViewport(event.matches);
+    setIsMobileViewport(mq.matches);
+    mq.addEventListener('change', syncViewport);
+    return () => mq.removeEventListener('change', syncViewport);
+  }, []);
 
   const rawParallaxX = useMotionValue(0);
   const rawParallaxY = useMotionValue(0);
@@ -506,9 +517,14 @@ export default function HeroChipAssembly() {
   }, [prefersReducedMotion, rawParallaxX, rawParallaxY]);
 
   const isExploded = isAssemblyHovered || hoveredLayer !== null;
+  const minGap = isMobileViewport ? 14 : 18;
+  const maxGap = isMobileViewport ? 24 : 34;
+  const explodedGap = isMobileViewport ? 34 : 48;
+  const reducedGap = isMobileViewport ? 16 : 22;
+  const spanCount = CHIP_LAYERS.length - 1;
 
   return (
-    <div className="relative flex w-full items-center justify-center overflow-visible py-4 select-none">
+    <div className="relative flex w-full items-center justify-center overflow-visible py-1 sm:py-3 md:py-4 select-none">
       {/* Inline SVG / Specular Keyframes */}
       <style>{`
         @keyframes chipTracePulse {
@@ -525,7 +541,7 @@ export default function HeroChipAssembly() {
       {/* Ambient Obsidian & Warm Amber Glow Aura */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl transition-opacity duration-500"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[240px] w-[240px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl transition-opacity duration-500 md:h-[340px] md:w-[340px]"
         style={{
           background: isExploded
             ? 'radial-gradient(circle, rgba(245, 158, 11, 0.28) 0%, rgba(245, 158, 11, 0.06) 55%, transparent 75%)'
@@ -575,32 +591,39 @@ export default function HeroChipAssembly() {
         }}
         onClick={() => setIsAssemblyHovered((prev) => !prev)}
         role="img"
-        aria-label="Interactive 5-layer 3D exploding silicon chip assembly etched AI + VLSI"
-        className="relative flex h-[280px] w-full max-w-[300px] cursor-pointer items-center justify-center md:h-[420px] md:max-w-[440px]"
+        aria-label="Interactive 5-layer 3D exploding silicon chip assembly etched AI CHIP"
+        className="relative mx-auto flex h-[240px] w-full max-w-[320px] cursor-pointer touch-pan-y items-center justify-center overflow-visible md:h-[420px] md:max-w-[440px]"
         style={{ perspective: '1400px' }}
       >
-        {/* Hero Mouse Magnetic Parallax Wrapper (±6deg) */}
-        <motion.div
-          style={{
-            rotateX: prefersReducedMotion ? 0 : parallaxRotateX,
-            rotateY: prefersReducedMotion ? 0 : parallaxRotateY,
-            transformStyle: 'preserve-3d',
-          }}
-          className="flex items-center justify-center"
+        {/* Plain responsive scale wrapper so Framer Motion inline transforms never override mobile scale */}
+        <div
+          className="flex origin-center scale-[0.54] items-center justify-center sm:scale-[0.68] md:scale-100"
+          style={{ transformStyle: 'preserve-3d' }}
         >
-          {/* Ambient Gentle Floating Breathing Wrapper */}
+          {/* Hero Mouse Magnetic Parallax Wrapper (±6deg) */}
           <motion.div
-            animate={prefersReducedMotion ? undefined : { y: [-6, 6, -6] }}
-            transition={{ duration: 6, ease: 'easeInOut', repeat: Infinity }}
-            className="flex origin-center items-center justify-center scale-[0.724] md:scale-100"
-            style={{ transformStyle: 'preserve-3d' }}
+            style={{
+              rotateX: prefersReducedMotion ? 0 : parallaxRotateX,
+              rotateY: prefersReducedMotion ? 0 : parallaxRotateY,
+              transformStyle: 'preserve-3d',
+            }}
+            className="flex items-center justify-center"
           >
+            {/* Ambient Gentle Floating Breathing Wrapper */}
+            <motion.div
+              animate={prefersReducedMotion ? undefined : { y: [-6, 6, -6] }}
+              transition={{ duration: 6, ease: 'easeInOut', repeat: Infinity }}
+              className="flex items-center justify-center"
+              style={{ transformStyle: 'preserve-3d' }}
+            >
             {/* Isometric Plane (290x290 at rotateX(56deg) rotateZ(-45deg)) */}
             <div
               className="relative h-[290px] w-[290px]"
               style={{
                 transformStyle: 'preserve-3d',
-                transform: 'rotateX(56deg) rotateZ(-45deg) translateZ(-48px)',
+                transform: isMobileViewport
+                  ? 'rotateX(56deg) rotateZ(-45deg) translateZ(-28px)'
+                  : 'rotateX(56deg) rotateZ(-45deg) translateZ(-48px)',
               }}
             >
               {/* 4 Vertical Corner Gold Laser Via Beams + Upward White-Gold Pulses */}
@@ -611,10 +634,10 @@ export default function HeroChipAssembly() {
                   className="pointer-events-none absolute overflow-hidden"
                   animate={
                     prefersReducedMotion
-                      ? { height: 72 }
+                      ? { height: reducedGap * spanCount }
                       : isExploded
-                        ? { height: 192 }
-                        : { height: [72, 136, 72] }
+                        ? { height: explodedGap * spanCount }
+                        : { height: [minGap * spanCount, maxGap * spanCount, minGap * spanCount] }
                   }
                   transition={
                     isExploded
@@ -643,7 +666,7 @@ export default function HeroChipAssembly() {
                           'linear-gradient(180deg, transparent 0%, #FFFBEB 45%, #F59E0B 80%, transparent 100%)',
                         boxShadow: '0 0 12px #FFFBEB',
                       }}
-                      animate={{ y: [-24, 196] }}
+                      animate={{ y: [-24, explodedGap * spanCount + 4] }}
                       transition={{
                         duration: 2.3,
                         repeat: Infinity,
@@ -697,15 +720,15 @@ export default function HeroChipAssembly() {
                     onMouseLeave={() => setHoveredLayer(null)}
                     animate={
                       prefersReducedMotion
-                        ? { z: idx * 22, opacity: 1 }
+                        ? { z: idx * reducedGap, opacity: 1 }
                         : isExploded
                           ? {
-                              z: idx * 48,
+                              z: idx * explodedGap,
                               scale: isSelected ? 1.03 : 1,
                               opacity: isDimmed ? 0.46 : 1,
                             }
                           : {
-                              z: [idx * 18, idx * 34, idx * 18],
+                              z: [idx * minGap, idx * maxGap, idx * minGap],
                               scale: 1,
                               opacity: 1,
                             }
@@ -754,6 +777,7 @@ export default function HeroChipAssembly() {
             </div>
           </motion.div>
         </motion.div>
+        </div>
       </div>
     </div>
   );

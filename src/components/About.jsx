@@ -71,7 +71,7 @@ function MagneticPortraitCard({ isCompact, prefersReducedMotion, isDark }) {
       onMouseLeave={handleMouseLeave}
       onClick={() => isCompact && setIsHovered((prev) => !prev)}
       style={{ perspective: '1000px' }}
-      className="relative mx-auto w-full max-w-[320px]"
+      className="relative mx-auto w-full max-w-[240px] sm:max-w-[290px] lg:max-w-[320px]"
     >
       <motion.div
         style={{
@@ -127,7 +127,7 @@ function MagneticPortraitCard({ isCompact, prefersReducedMotion, isDark }) {
           style={{
             transform: prefersReducedMotion ? 'none' : 'translateZ(28px)',
           }}
-          className="pointer-events-none relative z-30 -mt-5 ml-2 inline-flex items-center gap-2 rounded-lg border border-[#D97706]/45 bg-white/95 px-3 py-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-[#111111] shadow-[0_10px_24px_rgba(17,17,17,0.16)] dark:border-[#F59E0B]/45 dark:bg-[#0B0B0D]/95 dark:text-[#FAFAFA] dark:shadow-[0_10px_24px_rgba(0,0,0,0.65)]"
+          className="pointer-events-none relative z-30 -mt-5 ml-2 inline-flex items-center gap-2 rounded-lg border border-[#D97706]/45 bg-white/95 px-2.5 py-1.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.07em] text-[#111111] shadow-[0_10px_24px_rgba(17,17,17,0.16)] dark:border-[#F59E0B]/45 dark:bg-[#0B0B0D]/95 dark:text-[#FAFAFA] dark:shadow-[0_10px_24px_rgba(0,0,0,0.65)] sm:px-3 sm:text-[10.5px] sm:tracking-[0.08em]"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B] shadow-[0_0_8px_#F59E0B]" aria-hidden="true" />
           <span>ECE GRAD · SALEM / BENGALURU</span>
@@ -180,26 +180,26 @@ function PillarCard3D({ label, details, isCompact, prefersReducedMotion, isDark 
             ? {}
             : isActive
               ? isCompact
-                ? { rotateY: 4, z: 18, scale: 1.015 }
+                ? { rotateX: 0, rotateY: 0, z: 14, scale: 1.01, y: -2 }
                 : { rotateX: 3, rotateY: 8, z: 24, y: -3 }
               : isCompact
-                ? { rotateY: 2, z: 0, scale: 1, y: 0 }
+                ? { rotateX: 0, rotateY: 0, z: 0, scale: 1, y: 0 }
                 : { rotateX: 1, rotateY: 5, z: 0, scale: 1, y: 0 }
         }
         transition={{ type: 'spring', stiffness: 250, damping: 22 }}
         style={{
-          padding: '5px',
+          padding: isCompact ? '4px' : '5px',
           borderRadius: '14px',
           background: bezelBackground,
           boxShadow,
-          transformOrigin: 'left center',
+          transformOrigin: isCompact ? 'center center' : 'left center',
           transformStyle: 'preserve-3d',
         }}
         className="relative cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D99B38]"
       >
         {/* Inner Recessed Dark Hardware Screen */}
         <div
-          className="relative overflow-hidden px-4 py-3.5 text-[14px] leading-[1.6]"
+          className="relative overflow-hidden px-3.5 py-3 text-[13.5px] leading-[1.58] sm:px-4 sm:py-3.5 sm:text-[14px] sm:leading-[1.6]"
           style={{
             borderRadius: '9px',
             background: isActive ? '#0F0F12' : '#111114',
@@ -242,14 +242,14 @@ function EducationStackCard3D({
   isDark,
   onActivate,
 }) {
-  const restingRotateY = isCompact ? -6 : -16;
-  const restingRotateX = isCompact ? 2 : 3;
+  const restingRotateY = isCompact ? -4 : -16;
+  const restingRotateX = isCompact ? 1.5 : 3;
 
   const animateState = prefersReducedMotion
     ? {}
     : isActive
       ? isCompact
-        ? { rotateY: -6, rotateX: 2, z: 24, y: -4 }
+        ? { rotateY: -3, rotateX: 1, z: 20, y: -3 }
         : { rotateY: -16, rotateX: 3, z: 38, y: -6 }
       : { rotateY: restingRotateY, rotateX: restingRotateX, z: 0, y: 0 };
 
@@ -279,7 +279,7 @@ function EducationStackCard3D({
       animate={animateState}
       transition={{ type: 'spring', stiffness: 240, damping: 22 }}
       style={{
-        padding: '6px',
+        padding: isCompact ? '5px' : '6px',
         borderRadius: '15px',
         background: bezelBackground,
         boxShadow,
@@ -288,12 +288,12 @@ function EducationStackCard3D({
         zIndex: isActive ? 35 : 10 + index,
       }}
       className={`relative cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D99B38] ${
-        index > 0 ? 'mt-3 md:mt-0 min-[960px]:-mt-3' : ''
+        index > 0 ? 'mt-3.5 md:mt-0 min-[960px]:-mt-3' : ''
       }`}
     >
       {/* Inner Recessed Dark Hardware Screen */}
       <div
-        className="relative overflow-hidden p-4"
+        className="relative overflow-hidden p-3.5 sm:p-4"
         style={{
           borderRadius: '9px',
           background: isActive ? '#0F0F12' : '#111114',
@@ -324,7 +324,7 @@ function EducationStackCard3D({
         </div>
 
         <div className="relative z-10">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div
               className="flex h-8 w-8 items-center justify-center rounded-lg border transition-colors duration-300"
               style={{
@@ -402,7 +402,7 @@ export default function About() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="relative w-full overflow-hidden border-y border-[#E5E5E7] bg-[#FAF9F6] px-5 py-16 text-[#111111] transition-colors duration-200 dark:border-[#1E1E22] dark:bg-[#0B0B0D] dark:text-[#FAFAFA] sm:px-6 md:py-20 lg:py-24"
+      className="relative w-full overflow-hidden border-y border-[#E5E5E7] bg-[#FAF9F6] px-4 py-12 text-[#111111] transition-colors duration-200 dark:border-[#1E1E22] dark:bg-[#0B0B0D] dark:text-[#FAFAFA] sm:px-6 sm:py-16 md:py-20 lg:py-24"
     >
       {/* Subtle architectural dot matrix behind cards */}
       <div
@@ -429,7 +429,7 @@ export default function About() {
       />
 
       {/* 3-Column 3D Spatial Layout */}
-      <div className="relative z-10 mx-auto grid w-full max-w-[1200px] grid-cols-1 items-start gap-8 md:grid-cols-[260px_minmax(0,1fr)] md:gap-9 min-[960px]:grid-cols-[290px_minmax(0,1fr)_310px] xl:grid-cols-[310px_minmax(0,1fr)_330px] xl:gap-10">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1200px] grid-cols-1 items-start gap-6 md:grid-cols-[260px_minmax(0,1fr)] md:gap-9 min-[960px]:grid-cols-[290px_minmax(0,1fr)_310px] xl:grid-cols-[310px_minmax(0,1fr)_330px] xl:gap-10">
         {/* Left Column: 3D Interactive Magnetic Portrait Frame */}
         <motion.div {...springReveal(0)}>
           <MagneticPortraitCard

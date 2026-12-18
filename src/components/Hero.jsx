@@ -56,7 +56,7 @@ export default function Hero() {
     <>
       <section
         id="home"
-        className="portfolio-hero"
+        className="portfolio-hero overflow-x-hidden"
         aria-labelledby="hero-title"
       >
         {/* Background Layer (z-index: 0): Poster + Video or PCB Circuit Fallback */}
@@ -102,30 +102,30 @@ export default function Hero() {
         <div className="hero-video-overlay" aria-hidden="true" />
 
         {/* Foreground Content (z-index: 2) */}
-        <div className="hero-layout grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,50%)_minmax(0,50%)] lg:gap-6">
+        <div className="hero-layout grid grid-cols-1 items-center gap-4 sm:gap-8 lg:grid-cols-[minmax(0,50%)_minmax(0,50%)] lg:gap-6">
           <motion.div
-            className="hero-content"
+            className="hero-content mx-auto pt-24 text-center sm:pt-28 md:pt-0 lg:mx-0 lg:text-left"
             variants={containerVariants}
             initial="hidden"
             animate="visible"
           >
-            <motion.div className="hero-badge-row" variants={itemVariants}>
+            <motion.div className="hero-badge-row flex justify-center lg:justify-start" variants={itemVariants}>
               <span className="hero-status-pill">
                 <span className="hero-status-dot" aria-hidden="true" />
                 {portfolioContent.heroBadge}
               </span>
             </motion.div>
 
-            <motion.h1 id="hero-title" className="hero-title" variants={itemVariants}>
+            <motion.h1 id="hero-title" className="hero-title mx-auto lg:mx-0" variants={itemVariants}>
               {portfolioData.name}
               <span className="hero-title-role hero-gradient-text">{portfolioContent.heroLabel}</span>
             </motion.h1>
 
-            <motion.p className="hero-tagline" variants={itemVariants}>
+            <motion.p className="hero-tagline mx-auto lg:mx-0" variants={itemVariants}>
               {portfolioContent.heroTagline}
             </motion.p>
 
-            <motion.div className="hero-actions" variants={itemVariants}>
+            <motion.div className="hero-actions justify-center lg:justify-start" variants={itemVariants}>
               {portfolioContent.heroActions.map(({ label, href, icon }, index) => {
                 const Icon = heroActionIcons[icon] || ArrowDownRight;
                 const isExternal = href.startsWith('https://');
