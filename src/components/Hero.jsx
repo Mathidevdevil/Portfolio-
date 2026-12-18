@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDownRight, FileText, Mail } from 'lucide-react';
 import { portfolioContent, portfolioData } from '../data/portfolio.js';
 import HeroCircuitCanvas from './HeroCircuitCanvas.jsx';
+import HeroChipAssembly from './HeroChipAssembly.jsx';
 
 const heroActionIcons = {
   projects: ArrowDownRight,
@@ -101,7 +102,7 @@ export default function Hero() {
         <div className="hero-video-overlay" aria-hidden="true" />
 
         {/* Foreground Content (z-index: 2) */}
-        <div className="hero-layout hero-layout-centered">
+        <div className="hero-layout grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,50%)_minmax(0,50%)] lg:gap-6">
           <motion.div
             className="hero-content"
             variants={containerVariants}
@@ -144,6 +145,19 @@ export default function Hero() {
                 );
               })}
             </motion.div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.7,
+              delay: prefersReducedMotion ? 0 : 0.18,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            className="w-full"
+          >
+            <HeroChipAssembly />
           </motion.div>
         </div>
       </section>
