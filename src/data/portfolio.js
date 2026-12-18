@@ -473,7 +473,7 @@ export const socialLinks = [
 
 export const portfolioContent = {
   heroBadge: "Open to work · VLSI & Software",
-  heroLabel: "Software & VLSI Verification Engineer",
+  heroLabel: "Software Design Engineer",
   heroTagline: "Engineering the future, from silicon to software.",
   heroMarqueeSkills: [
     "Verilog",
