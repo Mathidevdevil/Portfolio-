@@ -21,11 +21,7 @@ export default function Navbar() {
   }, [theme]);
 
   useEffect(() => {
-    const sections = navigationLinks
-      .map(({ id }) => document.getElementById(id))
-      .filter(Boolean);
-
-    const observer = new IntersectionObserver(
+    const intersectionObserver = new IntersectionObserver(
       (entries) => {
         const visibleSection = entries
           .filter((entry) => entry.isIntersecting)
@@ -36,8 +32,28 @@ export default function Navbar() {
       { rootMargin: '-30% 0px -60% 0px', threshold: [0, 0.5] },
     );
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    const observeAll = () => {
+      navigationLinks.forEach(({ id }) => {
+        const el = document.getElementById(id);
+        if (el) intersectionObserver.observe(el);
+      });
+    };
+
+    observeAll();
+
+    const mainEl = document.getElementById('main-content');
+    const domObserver = mainEl
+      ? new MutationObserver(() => observeAll())
+      : null;
+
+    if (mainEl && domObserver) {
+      domObserver.observe(mainEl, { childList: true });
+    }
+
+    return () => {
+      intersectionObserver.disconnect();
+      domObserver?.disconnect();
+    };
   }, [navigationLinks]);
 
   useEffect(() => {

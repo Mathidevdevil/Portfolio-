@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDownRight, FileText, Mail } from 'lucide-react';
 import { portfolioContent, portfolioData } from '../data/portfolio.js';
@@ -13,22 +13,6 @@ const heroActionIcons = {
 
 export default function Hero() {
   const prefersReducedMotion = Boolean(useReducedMotion());
-  const [isSmallScreen, setIsSmallScreen] = useState(
-    () => (typeof window !== 'undefined' ? window.matchMedia('(max-width: 767px)').matches : false),
-  );
-  const [videoFailed, setVideoFailed] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 767px)');
-    const updateScreen = (event) => setIsSmallScreen(event.matches);
-    setIsSmallScreen(mq.matches);
-    mq.addEventListener('change', updateScreen);
-    return () => mq.removeEventListener('change', updateScreen);
-  }, []);
-
-  const canRenderVideo = !prefersReducedMotion && !isSmallScreen && !videoFailed;
-  const showFallbackCanvas = !prefersReducedMotion && (isSmallScreen || videoFailed || !videoReady);
 
   const containerVariants = {
     hidden: {},
@@ -69,32 +53,8 @@ export default function Hero() {
             fetchpriority="high"
           />
 
-          {showFallbackCanvas && (
+          {!prefersReducedMotion && (
             <HeroCircuitCanvas reducedMotion={prefersReducedMotion} />
-          )}
-
-          {canRenderVideo && (
-            <video
-              className={`hero-video-bg${videoReady ? ' is-ready' : ''}`}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              poster="/videos/hero-poster.jpg"
-              onCanPlay={() => setVideoReady(true)}
-              onError={() => setVideoFailed(true)}
-            >
-              <source
-                src="/videos/hero-bg.webm"
-                type="video/webm"
-              />
-              <source
-                src="/videos/hero-bg.mp4"
-                type="video/mp4"
-                onError={() => setVideoFailed(true)}
-              />
-            </video>
           )}
         </div>
 

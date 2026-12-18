@@ -191,15 +191,14 @@ function LayerArtwork({ id, isExploded, isSelected, prefersReducedMotion }) {
             key={idx}
             cx={cx}
             cy={cy}
-            r="5.5"
+            r="5"
             fill="#FBBF24"
             animate={
               pulseActive
-                ? { opacity: [0.25, 0.9, 0.25], r: [4.5, 7, 4.5] }
+                ? { opacity: [0.22, 0.88, 0.22] }
                 : { opacity: 0.65 }
             }
             transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut', delay }}
-            style={{ filter: 'blur(1px)' }}
           />
         ))}
       </svg>
@@ -458,7 +457,7 @@ function LayerArtwork({ id, isExploded, isSelected, prefersReducedMotion }) {
         fontWeight="700"
         fontFamily="JetBrains Mono, monospace"
         letterSpacing="4"
-        filter="url(#ai-vlsi-glow)"
+        style={{ textShadow: '0 0 10px rgba(245, 158, 11, 0.65)' }}
       >
         AI CHIP
       </text>
@@ -687,12 +686,12 @@ export default function HeroChipAssembly() {
                   layer.id === 'substrate'
                     ? '#0E0E11'
                     : layer.id === 'feol'
-                      ? 'rgba(245, 158, 11, 0.11)'
+                      ? 'linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(18, 16, 12, 0.72) 100%)'
                       : layer.id === 'm1-m3'
-                        ? 'rgba(13, 14, 18, 0.84)'
+                        ? 'linear-gradient(135deg, rgba(22, 23, 28, 0.88) 0%, rgba(12, 13, 17, 0.82) 100%)'
                         : layer.id === 'm4-m5'
-                          ? 'rgba(245, 158, 11, 0.14)'
-                          : 'rgba(18, 19, 24, 0.72)';
+                          ? 'linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(20, 17, 12, 0.68) 100%)'
+                          : 'linear-gradient(135deg, rgba(32, 33, 40, 0.78) 0%, rgba(15, 16, 20, 0.74) 100%)';
 
                 const borderColor = isSelected
                   ? '#F5C26B'
@@ -745,7 +744,6 @@ export default function HeroChipAssembly() {
                       height: '290px',
                       borderRadius: '16px',
                       background: plateBg,
-                      backdropFilter: idx > 0 ? 'blur(6px)' : undefined,
                       border: `1.5px solid ${borderColor}`,
                       boxShadow,
                       transformStyle: 'preserve-3d',

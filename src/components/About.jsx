@@ -3,7 +3,7 @@ import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-moti
 import { GraduationCap } from 'lucide-react';
 import { portfolioContent } from '../data/portfolio.js';
 import useDarkMode from '../hooks/useDarkMode.js';
-import portrait from '../assets/mathiyarasu-portrait.png';
+import portrait from '../assets/mathiyarasu-portrait.webp';
 import kaveryCampus from '../assets/the-kavery-polytechnic-college-salem.webp';
 import governmentCollege from '../assets/government-college-of-engineering-erode.jpg';
 import governmentHighSchool from '../assets/government-high-school-karattupudur.jpg';
@@ -308,6 +308,7 @@ function EducationStackCard3D({
             alt=""
             aria-hidden="true"
             loading="lazy"
+            decoding="async"
             className={`h-full w-full object-cover transition-all duration-300 ${
               isActive ? 'scale-105 opacity-45 brightness-110' : 'opacity-20 brightness-75'
             }`}

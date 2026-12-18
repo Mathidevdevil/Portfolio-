@@ -101,38 +101,63 @@ export default function HeroCircuitCanvas({ reducedMotion = false }) {
 
     let width = 0;
     let height = 0;
+    let dpr = 1;
     let traces = [];
     let rafId = 0;
     let lastFrameTime = 0;
     let elapsed = 0;
     let isVisible = true;
     let isTabActive = !document.hidden;
-    const frameInterval = 1000 / 60;
+    let isDark = document.documentElement.dataset.theme === 'dark';
+
+    const staticCanvas = document.createElement('canvas');
+    const staticCtx = staticCanvas.getContext('2d');
+
+    const glowSprite = document.createElement('canvas');
+    glowSprite.width = 24;
+    glowSprite.height = 24;
+    const glowCtx = glowSprite.getContext('2d');
+
+    const buildGlowSprite = () => {
+      if (!glowCtx) return;
+      glowCtx.clearRect(0, 0, 24, 24);
+      const glow = glowCtx.createRadialGradient(12, 12, 0, 12, 12, 10);
+      glow.addColorStop(0, isDark ? 'rgba(254, 243, 199, 0.95)' : 'rgba(180, 83, 9, 0.88)');
+      glow.addColorStop(0.28, isDark ? 'rgba(251, 191, 36, 0.72)' : 'rgba(217, 119, 6, 0.45)');
+      glow.addColorStop(1, isDark ? 'rgba(245, 158, 11, 0)' : 'rgba(217, 119, 6, 0)');
+      glowCtx.fillStyle = glow;
+      glowCtx.fillRect(0, 0, 24, 24);
+    };
 
     const drawStaticTraces = () => {
-      const isDark = document.documentElement.dataset.theme === 'dark';
-      ctx.clearRect(0, 0, width, height);
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = isDark ? 'rgba(245, 158, 11, 0.16)' : 'rgba(180, 83, 9, 0.14)';
+      if (!staticCtx) return;
+      staticCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      staticCtx.clearRect(0, 0, width, height);
+      staticCtx.lineWidth = 1;
+      staticCtx.strokeStyle = isDark ? 'rgba(245, 158, 11, 0.16)' : 'rgba(180, 83, 9, 0.14)';
 
       for (const trace of traces) {
-        ctx.beginPath();
+        staticCtx.beginPath();
         trace.points.forEach((pt, idx) => {
-          if (idx === 0) ctx.moveTo(pt.x, pt.y);
-          else ctx.lineTo(pt.x, pt.y);
+          if (idx === 0) staticCtx.moveTo(pt.x, pt.y);
+          else staticCtx.lineTo(pt.x, pt.y);
         });
-        ctx.stroke();
+        staticCtx.stroke();
 
-        // Small node dots at trace endpoints & junctions
-        ctx.fillStyle = isDark ? 'rgba(245, 158, 11, 0.30)' : 'rgba(180, 83, 9, 0.24)';
+        staticCtx.fillStyle = isDark ? 'rgba(245, 158, 11, 0.30)' : 'rgba(180, 83, 9, 0.24)';
         const start = trace.points[0];
         const end = trace.points[trace.points.length - 1];
         for (const node of [start, end]) {
-          ctx.beginPath();
-          ctx.arc(node.x, node.y, 2, 0, Math.PI * 2);
-          ctx.fill();
+          staticCtx.beginPath();
+          staticCtx.arc(node.x, node.y, 2, 0, Math.PI * 2);
+          staticCtx.fill();
         }
       }
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(staticCanvas, 0, 0);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
     const drawFrame = (timestamp) => {
@@ -141,6 +166,7 @@ export default function HeroCircuitCanvas({ reducedMotion = false }) {
         return;
       }
 
+      const frameInterval = width < 768 ? 1000 / 30 : 1000 / 45;
       if (lastFrameTime && timestamp - lastFrameTime < frameInterval) {
         rafId = window.requestAnimationFrame(drawFrame);
         return;
@@ -150,28 +176,16 @@ export default function HeroCircuitCanvas({ reducedMotion = false }) {
       lastFrameTime = timestamp;
       elapsed += delta;
 
-      drawStaticTraces();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(staticCanvas, 0, 0);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const isDark = document.documentElement.dataset.theme === 'dark';
-      // Travelling light pulses along traces
+      // Travelling light pulses along traces using cached radial sprite
       for (const trace of traces) {
         const dist = ((elapsed * trace.speed) + trace.phase * trace.totalLength) % trace.totalLength;
         const head = getPointOnTrace(trace, dist);
-
-        const glow = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 9);
-        glow.addColorStop(0, isDark ? 'rgba(251, 191, 36, 0.85)' : 'rgba(217, 119, 6, 0.58)');
-        glow.addColorStop(0.35, isDark ? 'rgba(245, 158, 11, 0.35)' : 'rgba(217, 119, 6, 0.24)');
-        glow.addColorStop(1, isDark ? 'rgba(245, 158, 11, 0)' : 'rgba(217, 119, 6, 0)');
-
-        ctx.fillStyle = glow;
-        ctx.beginPath();
-        ctx.arc(head.x, head.y, 9, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = isDark ? 'rgba(254, 243, 199, 0.92)' : 'rgba(180, 83, 9, 0.88)';
-        ctx.beginPath();
-        ctx.arc(head.x, head.y, 1.8, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.drawImage(glowSprite, head.x - 12, head.y - 12);
       }
 
       rafId = window.requestAnimationFrame(drawFrame);
@@ -194,13 +208,25 @@ export default function HeroCircuitCanvas({ reducedMotion = false }) {
       const bounds = canvas.getBoundingClientRect();
       width = Math.max(1, bounds.width);
       height = Math.max(1, bounds.height);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      staticCanvas.width = canvas.width;
+      staticCanvas.height = canvas.height;
       traces = buildCircuitGraph(width, height);
+      buildGlowSprite();
       drawStaticTraces();
     };
+
+    const themeObserver = new MutationObserver(() => {
+      isDark = document.documentElement.dataset.theme === 'dark';
+      buildGlowSprite();
+      drawStaticTraces();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
 
     resizeCanvas();
     if (!reducedMotion) {
@@ -231,6 +257,7 @@ export default function HeroCircuitCanvas({ reducedMotion = false }) {
 
     return () => {
       stopLoop();
+      themeObserver.disconnect();
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
       document.removeEventListener('visibilitychange', handleVisibilityChange);
