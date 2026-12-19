@@ -32,7 +32,7 @@ const IC_LAYERS = [
     radius: 14,
     expandedZ: 132,
     compressedZ: 38,
-    label: 'Brushed Metal IHS Lid — AI + VLSI',
+    label: 'Brushed Metal IHS Lid — AI CHIP',
   },
 ];
 
@@ -289,23 +289,23 @@ function IhsLidArtwork({ isHovered }) {
         />
       ))}
 
-      {/* Centered glowing amber-gold laser-etched "AI + VLSI" */}
+      {/* Centered glowing amber-gold laser-etched "AI CHIP" */}
       <text
         x="85"
         y="91"
         textAnchor="middle"
         fill="#F5C26B"
-        fontSize="17"
+        fontSize="18"
         fontWeight="700"
         fontFamily="Inter, JetBrains Mono, sans-serif"
-        letterSpacing="2.7"
+        letterSpacing="2.8"
         style={{
           textShadow: isHovered
             ? '0 0 14px rgba(245, 194, 107, 0.72), 0 1px 2px rgba(0,0,0,0.9)'
             : '0 0 8px rgba(245, 194, 107, 0.42), 0 1px 2px rgba(0,0,0,0.85)',
         }}
       >
-        AI + VLSI
+        AI CHIP
       </text>
     </svg>
   );
@@ -346,7 +346,7 @@ export default function HeroChipAssembly() {
         onMouseLeave={() => setIsHovered(false)}
         onClick={() => setIsHovered((prev) => !prev)}
         role="img"
-        aria-label="Interactive 4-layer 3D isometric exploded IC microchip package engraved AI + VLSI"
+        aria-label="Interactive 4-layer 3D isometric exploded IC microchip package engraved AI CHIP"
         className="relative mx-auto flex h-[280px] w-full max-w-[360px] cursor-pointer touch-pan-y items-center justify-center overflow-visible sm:h-[320px] md:h-[380px]"
         style={{ perspective: '1400px' }}
       >
