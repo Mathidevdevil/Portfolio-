@@ -11,6 +11,7 @@ import {
   Github,
   Layers,
 } from 'lucide-react';
+import SiliconStack3D from './SiliconStack3D.jsx';
 
 const MODULE_ICONS = {
   'rtl-gds-module': Cpu,
@@ -250,39 +251,48 @@ export default function VlsiStudioShowcase({ project, onOpenDetails, prefersRedu
         )}
       </div>
 
-      {/* Header + Dual Actions */}
-      <div className="vlsi-flagship-header">
-        <h3 className="vlsi-flagship-title">{project.title}</h3>
-        <p className="vlsi-flagship-tagline">{project.tagline}</p>
+      {/* Split Hero Header + Interactive 3D Chip Assembly */}
+      <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,1.28fr)_minmax(280px,0.72fr)] lg:gap-8">
+        <div className="min-w-0">
+          <div className="vlsi-flagship-header">
+            <h3 className="vlsi-flagship-title">{project.title}</h3>
+            <p className="vlsi-flagship-tagline">{project.tagline}</p>
 
-        <div className="vlsi-flagship-actions">
-          <a
-            className="hero-button hero-button-primary"
-            href={project.liveLink}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Launch Live Studio
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-          <button
-            className="hero-button hero-button-secondary"
-            type="button"
-            onClick={() => onOpenDetails(project)}
-          >
-            <FileCode2 size={16} aria-hidden="true" />
-            View Architecture Case Study
-          </button>
+            <div className="vlsi-flagship-actions">
+              <a
+                className="hero-button hero-button-primary"
+                href={project.liveLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Launch Live Studio
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+              <button
+                className="hero-button hero-button-secondary"
+                type="button"
+                onClick={() => onOpenDetails(project)}
+              >
+                <FileCode2 size={16} aria-hidden="true" />
+                View Architecture Case Study
+              </button>
+            </div>
+          </div>
+
+          <p className="vlsi-flagship-overview">{project.description}</p>
+
+          {/* Tech Stack Tags */}
+          <div className="project-tags vlsi-flagship-tags" aria-label="Technologies used in VLSI Studio">
+            {project.tech.map((item) => (
+              <span className="project-tag" key={item}>{item}</span>
+            ))}
+          </div>
         </div>
-      </div>
 
-      <p className="vlsi-flagship-overview">{project.description}</p>
-
-      {/* Tech Stack Tags */}
-      <div className="project-tags vlsi-flagship-tags" aria-label="Technologies used in VLSI Studio">
-        {project.tech.map((item) => (
-          <span className="project-tag" key={item}>{item}</span>
-        ))}
+        {/* Right Side: Custom Interactive 3D 180nm CMOS Silicon Stack */}
+        <div className="relative mx-auto flex w-full max-w-[380px] items-center justify-center overflow-visible lg:max-w-none">
+          <SiliconStack3D />
+        </div>
       </div>
 
       {/* Interactive 5-Stage EDA Flow Gallery / Tab Switcher */}

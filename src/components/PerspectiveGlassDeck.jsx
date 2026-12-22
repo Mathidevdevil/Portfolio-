@@ -458,7 +458,7 @@ export default function PerspectiveGlassDeck({
               className="flex items-center py-8"
               style={{
                 perspective: '1400px',
-                transformStyle: 'preserve-3d',
+                transformStyle: 'flat',
               }}
             >
               {cards.map((card, idx) => (
