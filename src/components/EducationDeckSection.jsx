@@ -7,7 +7,7 @@ const EDUCATION_CARDS = [
     windowHeader: 'gce-erode · anna-university',
     pill: 'B.E. DEGREE',
     eyebrow: 'DEGREE · ANNA UNIVERSITY',
-    headline: 'B.E. Electronics & Communication',
+    headline: 'B.E. Electronics & Communication Engineering',
     description:
       'Government College of Engineering, Erode. Strong grounding in digital electronics, VLSI concepts, and C++/Python.',
     tags: ['CGPA: 7.56', 'May 2025', 'ECE'],
