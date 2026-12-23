@@ -4,6 +4,7 @@ import { ArrowDownRight, ArrowUpRight, Github, X } from 'lucide-react';
 import { flagshipProject, portfolioContent, projectCategories } from '../data/portfolio.js';
 import VlsiStudioShowcase from './VlsiStudioShowcase.jsx';
 import ProjectsEngineeringStack from './ProjectsEngineeringStack.jsx';
+import ProjectMini3D from './ProjectMini3D.jsx';
 
 function ProjectDetailList({ title, items }) {
   if (!items?.length) return null;
@@ -134,7 +135,7 @@ export default function Projects() {
               <div className={`project-grid${category.projects.length === 1 ? ' project-grid-single' : ''}`}>
                 {category.projects.map((project, projectIndex) => (
                   <motion.article
-                    className="project-card"
+                    className="project-card group"
                     key={project.title}
                     variants={{
                       hidden: { opacity: 0, y: prefersReducedMotion ? 0 : 16 },
@@ -165,8 +166,13 @@ export default function Projects() {
                       )}
                     </div>
 
-                    <h4>{project.title}</h4>
-                    <p className="project-description">{project.description}</p>
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="min-w-0 flex-1">
+                        <h4>{project.title}</h4>
+                        <p className="project-description">{project.description}</p>
+                      </div>
+                      <ProjectMini3D title={project.title} prefersReducedMotion={prefersReducedMotion} />
+                    </div>
 
                     <div className="project-tags" aria-label={portfolioContent.projectActions.technologyLabel}>
                       {project.tech.map((technology) => (
